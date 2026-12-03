@@ -420,3 +420,4 @@ button.staff-chip:hover { background: rgba(242, 236, 221, 0.18); }
   .month-sheet, .month-sheet * { color: #000 !important; text-shadow: none !important; }
   .month-sheet .section-head h2 { display: block !important; font-size: 15px; margin-bottom: 4px; }
 }
+.month-table .mt-day em { display: block; font-style: normal; font-size: 9.5px; color: var(--gold); font-weight: 700; }

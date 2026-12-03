@@ -36,6 +36,13 @@ function monthDays(month: string): string[] {
   const n = new Date(Date.UTC(y, m, 0)).getUTCDate();
   return Array.from({ length: n }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`);
 }
+/** every day from `from` to `to` (inclusive) */
+function rangeDays(from: string, to: string): string[] {
+  const out: string[] = [];
+  for (let t = Date.parse(from + "T00:00:00Z"), end = Date.parse(to + "T00:00:00Z"); t <= end && out.length < 62; t += 864e5)
+    out.push(new Date(t).toISOString().slice(0, 10));
+  return out;
+}
 const weekday = (iso: string) => new Date(iso + "T00:00:00Z").getUTCDay();
 
 /** What a cell shows, and its colour. */
@@ -50,15 +57,26 @@ function cellKind(r: Row, iso: string, d: Day | undefined, now: string) {
 
 export default function AttendanceMonthPage() {
   const [month, setMonth] = useState(thisMonth());
+  // or any range of days (a pay period 25 → 24, a week, …)
+  const [byRange, setByRange] = useState(false);
+  const [from, setFrom] = useState(() => thisMonth() + "-01");
+  const [to, setTo] = useState(() => today());
+  const rangeOk = from <= to && rangeDays(from, to).length <= 62 && Date.parse(to) - Date.parse(from) <= 61 * 864e5;
   const [propertyId, setPropertyId] = useState("");
   const [dept, setDept] = useState("");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<{ r: Row; iso: string } | null>(null);
   const mine = useMyResort();
   const props = useProperties();
-  const data = useQuery({ queryKey: ["hr", "attendance-month", month], queryFn: () => api.get<MonthData>(`/hr/attendance/month?month=${month}`) });
+  const qs = byRange ? `from=${from}&to=${to}` : `month=${month}`;
+  const data = useQuery({
+    queryKey: ["hr", "attendance-month", qs],
+    queryFn: () => api.get<MonthData>(`/hr/attendance/month?${qs}`),
+    enabled: !byRange || rangeOk,
+  });
 
-  const days = useMemo(() => monthDays(month), [month]);
+  const days = useMemo(() => (byRange ? (rangeOk ? rangeDays(from, to) : []) : monthDays(month)), [byRange, rangeOk, from, to, month]);
+  const label = byRange ? `${fmtDate(from)} – ${fmtDate(to)}` : month;
   const now = today();
   const all = useMemo(() => data.data?.staff ?? [], [data.data]);
   const depts = useMemo(() => [...new Set(all.map((r) => r.department || "—"))], [all]);
@@ -79,7 +97,7 @@ export default function AttendanceMonthPage() {
   function download() {
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
     const head = [tr("ID", "ລະຫັດ"), tr("Name", "ຊື່"), tr("Lao name", "ຊື່ລາວ"), tr("Department", "ພະແນກ"), tr("Property", "ຣີສອດ"),
-      ...days.map((d) => d.slice(8)), tr("Days worked", "ມື້ເຮັດວຽກ"), tr("Leave days", "ມື້ລາ"), tr("Hours", "ຊົ່ວໂມງ"), tr("No scan out", "ບໍ່ສະແກນອອກ"), "OT"];
+      ...days.map((d) => (byRange ? `${d.slice(8)}/${d.slice(5, 7)}` : d.slice(8))), tr("Days worked", "ມື້ເຮັດວຽກ"), tr("Leave days", "ມື້ລາ"), tr("Hours", "ຊົ່ວໂມງ"), tr("No scan out", "ບໍ່ສະແກນອອກ"), "OT"];
     const lines = [head.map(esc).join(",")];
     for (const r of rows) {
       const cells = days.map((iso) => {
@@ -93,7 +111,7 @@ export default function AttendanceMonthPage() {
     const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `attendance-${month}.csv`;
+    a.download = byRange ? `attendance-${from}_${to}.csv` : `attendance-${month}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
@@ -102,7 +120,7 @@ export default function AttendanceMonthPage() {
 
   return (
     <div className="subview month-sheet">
-      <SectionHead title={tr("Monthly attendance", "ການເຂົ້າວຽກລາຍເດືອນ")}>
+      <SectionHead title={`${tr("Attendance", "ການເຂົ້າວຽກ")} — ${label}`}>
         <div className="no-print" style={{ display: "flex", gap: 8 }}>
           <button type="button" className="mini-btn" onClick={() => window.print()}>
             {tr("Print", "ພິມ")}
@@ -113,9 +131,30 @@ export default function AttendanceMonthPage() {
         </div>
       </SectionHead>
       <div className="land-row no-print">
-        <Field label={tr("Month", "ເດືອນ")}>
-          <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
+        <Field label={tr("Period", "ຊ່ວງເວລາ")} style={{ flex: "0 0 auto" }}>
+          <div className="todo-tabs" style={{ margin: 0, flexWrap: "nowrap" }}>
+            <button type="button" className={!byRange ? "active" : ""} onClick={() => setByRange(false)}>
+              {tr("Whole month", "ທັງເດືອນ")}
+            </button>
+            <button type="button" className={byRange ? "active" : ""} onClick={() => setByRange(true)}>
+              {tr("Date range", "ຊ່ວງວັນທີ")}
+            </button>
+          </div>
         </Field>
+        {!byRange ? (
+          <Field label={tr("Month", "ເດືອນ")}>
+            <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
+          </Field>
+        ) : (
+          <>
+            <Field label={tr("From", "ຈາກວັນທີ")}>
+              <input type="date" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} />
+            </Field>
+            <Field label={tr("To", "ຫາວັນທີ")} hint={!rangeOk ? tr("Pick at most 62 days, end on or after start.", "ເລືອກບໍ່ເກີນ 62 ມື້ ແລະ ວັນສິ້ນສຸດ ຕ້ອງບໍ່ກ່ອນວັນເລີ່ມ.") : undefined}>
+              <input type="date" value={to} min={from} onChange={(e) => e.target.value && setTo(e.target.value)} />
+            </Field>
+          </>
+        )}
         {!mine && (
           <Field label={tr("Property", "ຣີສອດ")}>
             <select value={propertyId} onChange={(e) => setPropertyId(e.target.value)}>
@@ -169,6 +208,7 @@ export default function AttendanceMonthPage() {
                     return (
                       <th key={iso} className={`mt-day${w === 0 ? " sun" : ""}${iso === now ? " today" : ""}`}>
                         <b>{Number(iso.slice(8))}</b>
+                        {byRange && (iso === days[0] || iso.endsWith("-01")) && <em>{iso.slice(5, 7)}/{iso.slice(2, 4)}</em>}
                         <span>{tr(DOW_EN[w], DOW_LO[w])}</span>
                       </th>
                     );
