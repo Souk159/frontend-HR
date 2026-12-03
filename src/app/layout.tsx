@@ -15,12 +15,19 @@ export const metadata: Metadata = {
   description: "Yorsys — group operations: POS, PMS, Accounting, HR",
 };
 
+const THEME_BOOT = `try{var m=localStorage.getItem("yorsys.theme");if(m!=="day"&&m!=="night"){var h=new Date().getHours();m=h>=6&&h<18?"day":"night"}document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme="day"}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${inter.variable} ${fraunces.variable} ${plexMono.variable} ${notoLao.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* day or night sky before the first paint: the saved choice, else by the clock (06:00–18:00 = day) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

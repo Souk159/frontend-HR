@@ -24,20 +24,34 @@
   --on-gold: #10231e;
 }
 
-/* the forest */
+/* the sky over the forest: day (sun, clouds) or night (moon, stars) — html[data-theme], set in layout.tsx */
 html { background-color: #0c1e16; }
-body {
-  color: var(--ink);
+body { color: var(--ink); background-attachment: fixed; }
+/* day */
+html:not([data-theme="night"]) body {
   background:
     url("/forest.svg") bottom / 100% 42vh no-repeat,
-    linear-gradient(112deg, transparent 28%, rgba(255, 226, 160, 0.10) 36%, transparent 44%),
-    linear-gradient(104deg, transparent 50%, rgba(255, 226, 160, 0.07) 56%, transparent 62%),
-    radial-gradient(ellipse at 78% -8%, rgba(255, 214, 140, 0.45), transparent 46%),
-    radial-gradient(circle at 8% 28%, rgba(132, 178, 112, 0.28), transparent 40%),
-    radial-gradient(circle at 92% 68%, rgba(52, 126, 112, 0.36), transparent 42%),
-    linear-gradient(180deg, #2a4a36 0%, #16301f 55%, #0c1e16 100%);
+    url("/clouds.svg") top / 100% 58vh no-repeat,
+    radial-gradient(circle at 87% 50px, #fffbe6 0 44px, rgba(255, 240, 180, 0.95) 48px, rgba(255, 222, 150, 0.55) 90px, rgba(255, 214, 140, 0.22) 190px, transparent 330px),
+    linear-gradient(118deg, transparent 52%, rgba(255, 240, 190, 0.12) 60%, transparent 68%),
+    linear-gradient(180deg, #4f97c9 0%, #8cc4e3 26%, #cfe6e6 44%, #e9dcb0 54%, #7ea66f 68%, #2f5d3f 84%, #12301f 100%);
   background-attachment: fixed;
 }
+/* night */
+html[data-theme="night"] { background-color: #070d1f; }
+html[data-theme="night"] body {
+  background:
+    url("/forest-night.svg") bottom / 100% 42vh no-repeat,
+    radial-gradient(circle at calc(87% - 12px) 42px, rgba(205, 210, 220, 0.55) 0 7px, transparent 8px),
+    radial-gradient(circle at calc(87% + 10px) 59px, rgba(205, 210, 220, 0.45) 0 5px, transparent 6px),
+    radial-gradient(circle at 87% 50px, #fbf8ea 0 36px, rgba(235, 240, 255, 0.4) 40px, rgba(190, 210, 255, 0.16) 110px, transparent 280px),
+    url("/stars.svg") top / 100% 68vh no-repeat,
+    linear-gradient(180deg, #060c1d 0%, #0c1733 36%, #15284a 56%, #102733 70%, #0a1a16 86%, #06110d 100%);
+  background-attachment: fixed;
+}
+/* daylight sky is bright: a deeper glass tint keeps the light text readable */
+html:not([data-theme="night"]) { --glass-tint: rgba(12, 34, 26, 0.42); }
+html[data-theme="night"] { --glass-tint: rgba(255, 255, 255, 0.07); }
 .hr-app { background: transparent; }
 
 /* frosted glass surfaces */
@@ -45,7 +59,7 @@ body {
   -webkit-backdrop-filter: blur(var(--gblur)) saturate(150%);
   backdrop-filter: blur(var(--gblur)) saturate(150%);
 }
-.card, .kpi-card { background: rgba(255, 255, 255, 0.085); border-color: var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
+.card, .kpi-card { background: var(--glass-tint); border-color: var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
 .hr-main .card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
 .side-nav { background: rgba(8, 24, 17, 0.55); color: var(--ink); border-right: 1px solid var(--line); }
 .page-head { background: rgba(12, 30, 22, 0.55); border-bottom-color: var(--line); }
@@ -107,5 +121,5 @@ table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
 @media (max-width: 900px) {
   :root { --gblur: 10px; }
   .side-nav { background: rgba(8, 24, 17, 0.92); }
-  body { background-attachment: scroll; }
+  html:not(#_) body { background-attachment: scroll; }
 }

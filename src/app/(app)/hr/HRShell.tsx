@@ -11,6 +11,7 @@ import { allowedNav, homeHref, NAV_GROUPS, onPage } from "@/features/hr/nav";
 import { ROLE_LABELS } from "@/features/hr/utils";
 import { ChangePasswordModal } from "@/features/hr/components/ChangePasswordModal";
 import { NavIcon } from "@/features/hr/NavIcon";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const COLLAPSE_KEY = "yorsys.hr.sidebarCollapsed";
 
@@ -173,6 +174,7 @@ export function HRShell({ children }: { children: ReactNode }) {
                 {pendingCount > 0 && <span className="bell-count">{pendingCount}</span>}
               </Link>
             )}
+            <ThemeToggle />
             <LangToggle onLight />
             {user && (
               <div className="head-user">
