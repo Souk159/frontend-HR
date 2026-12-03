@@ -24,29 +24,28 @@
   --on-gold: #10231e;
 }
 
-/* the sky over the forest: day (sun, clouds) or night (moon, stars) — html[data-theme], set in layout.tsx */
+/* the sky over misty mountain ridges: day (soft sunlight) or night (thin crescent, faint stars) —
+   html[data-theme], set in layout.tsx. Kept quiet: light and haze, no cartoon shapes. */
 html { background-color: #0c1e16; }
 body { color: var(--ink); background-attachment: fixed; }
 /* day */
 html:not([data-theme="night"]) body {
   background:
-    url("/forest.svg") bottom / 100% 42vh no-repeat,
-    url("/clouds.svg") top / 100% 58vh no-repeat,
-    radial-gradient(circle at 87% 50px, #fffbe6 0 44px, rgba(255, 240, 180, 0.95) 48px, rgba(255, 222, 150, 0.55) 90px, rgba(255, 214, 140, 0.22) 190px, transparent 330px),
-    linear-gradient(118deg, transparent 52%, rgba(255, 240, 190, 0.12) 60%, transparent 68%),
-    linear-gradient(180deg, #4f97c9 0%, #8cc4e3 26%, #cfe6e6 44%, #e9dcb0 54%, #7ea66f 68%, #2f5d3f 84%, #12301f 100%);
+    url("/ridges-day.svg") bottom / 100% 46vh no-repeat,
+    radial-gradient(ellipse 60% 50% at 50% 62%, rgba(236, 232, 212, 0.35), transparent 70%),
+    radial-gradient(circle at 92% -6%, rgba(255, 246, 222, 0.9) 0, rgba(255, 236, 196, 0.5) 140px, rgba(255, 226, 176, 0.18) 360px, transparent 620px),
+    linear-gradient(180deg, #5e8fae 0%, #8fb2c4 30%, #c3d3d2 50%, #d9dccb 58%, #8ea58f 74%, #34553f 88%, #12301f 100%);
   background-attachment: fixed;
 }
 /* night */
 html[data-theme="night"] { background-color: #070d1f; }
 html[data-theme="night"] body {
   background:
-    url("/forest-night.svg") bottom / 100% 42vh no-repeat,
-    radial-gradient(circle at calc(87% - 12px) 42px, rgba(205, 210, 220, 0.55) 0 7px, transparent 8px),
-    radial-gradient(circle at calc(87% + 10px) 59px, rgba(205, 210, 220, 0.45) 0 5px, transparent 6px),
-    radial-gradient(circle at 87% 50px, #fbf8ea 0 36px, rgba(235, 240, 255, 0.4) 40px, rgba(190, 210, 255, 0.16) 110px, transparent 280px),
-    url("/stars.svg") top / 100% 68vh no-repeat,
-    linear-gradient(180deg, #060c1d 0%, #0c1733 36%, #15284a 56%, #102733 70%, #0a1a16 86%, #06110d 100%);
+    url("/ridges-night.svg") bottom / 100% 46vh no-repeat,
+    url("/moon.svg") right 9% top 6px / 92px 92px no-repeat,
+    url("/stars.svg") top / 100% 62vh no-repeat,
+    radial-gradient(ellipse 70% 40% at 50% 64%, rgba(70, 92, 130, 0.22), transparent 70%),
+    linear-gradient(180deg, #070c1a 0%, #0d1527 38%, #17233a 58%, #142230 72%, #0a1418 88%, #06100d 100%);
   background-attachment: fixed;
 }
 /* daylight sky is bright: a deeper glass tint keeps the light text readable */
@@ -123,3 +122,11 @@ table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
   .side-nav { background: rgba(8, 24, 17, 0.92); }
   html:not(#_) body { background-attachment: scroll; }
 }
+
+/* dashboard: line icons tinted by kind */
+.attn-icon { color: var(--ink); }
+.attn-icon.leave { color: #f3d98f; }
+.attn-icon.info { color: #9ff0d2; }
+.attn-icon.warn { color: #ffd2a6; }
+.attn-icon.low { color: #ffb9a1; }
+.quick-icon { display: inline-flex; color: var(--gold-light); }

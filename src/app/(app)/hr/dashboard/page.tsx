@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NavIcon } from "@/features/hr/NavIcon";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { tr } from "@/lib/i18n";
@@ -55,7 +56,7 @@ export default function DashboardPage() {
     const leave = a.type === "leave_request";
     items.push({
       key: a.id,
-      icon: leave ? "🌴" : "✅",
+      icon: leave ? "/hr/leave-quota" : "/hr/approvals",
       tone: leave ? "leave" : "info",
       title: `${approvalText(a.target)} — ${approvalLabel(a.type)}`,
       sub: `${a.new_value ? `${approvalText(a.new_value)} · ` : ""}${tr(`waiting for ${rolesText(a.required_roles)}`, `ລໍຖ້າ ${rolesText(a.required_roles)}`)}`,
@@ -69,7 +70,7 @@ export default function DashboardPage() {
       if (w.kind === "ok") continue;
       items.push({
         key: "st" + s.user_id,
-        icon: "📋",
+        icon: "/hr/employee-status",
         tone: w.kind === "low" ? "low" : "warn",
         title: `${s.full_name} — ${w.text.replace(/^⚠\s*/, "")}`,
         sub: `${s.position || "—"}${s.department ? ", " + s.department : ""} · ${tr("decide: confirm, extend or end", "ຕັດສິນໃຈ: ຢືນຢັນ, ຕໍ່ ຫຼື ຢຸດ")}`,
@@ -83,7 +84,7 @@ export default function DashboardPage() {
     if (open > 0)
       items.push({
         key: "ot",
-        icon: "⏱️",
+        icon: "/hr/overtime",
         tone: "warn",
         title: tr(`${open} day${open > 1 ? "s" : ""} of overtime not finalized`, `OT ${open} ມື້ ຍັງບໍ່ Finalize`),
         sub: tr("Scanner OT isn't paid until it matches the signed OT document", "OT ຈາກເຄື່ອງສະແກນ ຈະບໍ່ຈ່າຍ ຈົນກວ່າຈະກົງກັບໃບ OT ທີ່ເຊັນແລ້ວ"),
@@ -94,7 +95,7 @@ export default function DashboardPage() {
   if (pay && pay.status.status === "open" && payMonth === last)
     items.push({
       key: "pay",
-      icon: "💰",
+      icon: "/hr/payroll",
       tone: "info",
       title: tr(`${fmtMonth(last)} payroll is ready to check`, `ເງິນເດືອນ ${fmtMonth(last)} ພ້ອມໃຫ້ກວດແລ້ວ`),
       sub: tr("Review it, then submit for approval", "ກວດແລ້ວ ສົ່ງຂໍອະນຸມັດ"),
@@ -154,7 +155,7 @@ export default function DashboardPage() {
             {items.map((it) => (
               <li key={it.key}>
                 <span className={`attn-icon ${it.tone}`} aria-hidden>
-                  {it.icon}
+                  <NavIcon name={it.icon} />
                 </span>
                 <div className="attn-text">
                   <b>{it.title}</b>
@@ -203,9 +204,11 @@ export default function DashboardPage() {
             <div className="quick-grid">
               {quick
                 .filter(([href]) => tabs.has(allowed(href) ?? ""))
-                .map(([href, icon, label]) => (
+                .map(([href, , label]) => (
                   <Link key={href} href={href} className="quick-btn">
-                    <span aria-hidden>{icon}</span>
+                    <span aria-hidden className="quick-icon">
+                      <NavIcon name={href} size={18} />
+                    </span>
                     {label}
                   </Link>
                 ))}
