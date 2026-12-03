@@ -504,3 +504,13 @@ export const useSetPropertyActive = () =>
   useHRMutation(({ id, is_active }: { id: string; is_active: boolean }) => api.patch(`/hr/properties/${id}/active`, { is_active }), [
     ["hr", "properties"],
   ]);
+
+// ── pay periods: the days a payroll month pays (e.g. 26 Nov → 25 Dec) ──
+export type PayPeriod = { month: string; start: string; end: string; days: number; saved: boolean };
+export type PayPeriodInfo = { period: PayPeriod; prev: PayPeriod; next: PayPeriod; start_day: number; editable: boolean };
+export const usePayPeriod = (month: string) =>
+  useQuery({ queryKey: ["hr", "pay-period", month], queryFn: () => api.get<PayPeriodInfo>(`/hr/pay-period?month=${month}`) });
+export const useSavePayPeriod = () =>
+  useHRMutation((b: { month: string; start: string; end: string }) => api.put("/hr/pay-period", b), [HR_ALL]);
+export const useResetPayPeriod = () => useHRMutation((month: string) => api.del(`/hr/pay-period?month=${month}`), [HR_ALL]);
+export const useSavePayStartDay = () => useHRMutation((day: number) => api.put("/hr/pay-period/start-day", { day }), [HR_ALL]);

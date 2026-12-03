@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Avatar, DataState, Field, Lede, Modal, SectionHead } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, errorMessage } from "@/lib/api";
 import { tr } from "@/lib/i18n";
 import { fmtDate, thisMonth, today } from "@/lib/format";
 import { useMyResort, useProperties } from "@/features/hr/api";
@@ -61,6 +61,19 @@ export default function AttendanceMonthPage() {
   const [byRange, setByRange] = useState(false);
   const [from, setFrom] = useState(() => thisMonth() + "-01");
   const [to, setTo] = useState(() => today());
+  const [ppError, setPpError] = useState("");
+  // fill the range with a payroll month's pay period (e.g. 26 Nov → 25 Dec)
+  async function fillPayPeriod(m: string) {
+    setPpError("");
+    try {
+      const r = await api.get<{ period: { start: string; end: string } }>(`/hr/pay-period?month=${m}`);
+      setFrom(r.period.start);
+      setTo(r.period.end);
+      setByRange(true);
+    } catch (err) {
+      setPpError(errorMessage(err));
+    }
+  }
   const rangeOk = from <= to && rangeDays(from, to).length <= 62 && Date.parse(to) - Date.parse(from) <= 61 * 864e5;
   const [propertyId, setPropertyId] = useState("");
   const [dept, setDept] = useState("");
@@ -147,6 +160,12 @@ export default function AttendanceMonthPage() {
           </Field>
         ) : (
           <>
+            <Field label={tr("Pay period of", "ຮອບເງິນເດືອນ ເດືອນ")} hint={ppError || undefined}>
+              <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
+            </Field>
+            <button type="button" className="mini-btn pp-use" onClick={() => fillPayPeriod(month)}>
+              {tr("Use this pay period →", "ໃຊ້ຮອບເງິນເດືອນນີ້ →")}
+            </button>
             <Field label={tr("From", "ຈາກວັນທີ")}>
               <input type="date" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} />
             </Field>

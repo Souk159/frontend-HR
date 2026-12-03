@@ -8,6 +8,7 @@ import { useMyResort, usePayroll, usePayrollMonthAction, useSavePayrollFx, useSe
 import type { MonthStatus, PayrollDept, PayrollPreview, PayrollRow } from "@/features/hr/types";
 import { deptLabel, fmtStamp, requestOutcome } from "@/features/hr/utils";
 import { printPayrollSheet, printSlip } from "@/features/hr/print";
+import { PayPeriodPanel } from "@/features/hr/components/PayPeriodPanel";
 
 export default function PayrollPage() {
   const { t } = useLang();
@@ -94,6 +95,7 @@ export default function PayrollPage() {
           </button>
         )}
       </div>
+      <PayPeriodPanel month={month} />
       <DataState loading={payroll.isLoading} error={payroll.error}>
         {p?.closed_snapshot && (
           <p className="hint match" style={{ marginBottom: 10 }}>

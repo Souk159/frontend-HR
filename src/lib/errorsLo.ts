@@ -3,6 +3,10 @@
 // listed (e.g. a raw database error) is shown as it came.
 
 const EXACT: Record<string, string> = {
+  "a pay period is 15 to 45 days": "ຮອບເງິນເດືອນ ຕ້ອງຢູ່ລະຫວ່າງ 15–45 ມື້",
+  "the start day must be 1 to 28": "ວັນເລີ່ມຕ້ອງເປັນ 1–28",
+  "the end date must be on or after the start date": "ວັນສິ້ນສຸດ ຕ້ອງບໍ່ກ່ອນວັນເລີ່ມ",
+  "pick at most 62 days": "ເລືອກໄດ້ບໍ່ເກີນ 62 ມື້",
   "OT basis must be monthly or weekly": "ພື້ນຖານ OT ຕ້ອງເປັນລາຍເດືອນ ຫຼື ລາຍອາທິດ",
   "OT hours must be 0–24": "ຊົ່ວໂມງ OT ຕ້ອງຢູ່ລະຫວ່າງ 0–24",
   "OT type must be over (the monthly limit) or daily (within the day)": "ປະເພດ OT ຕ້ອງເປັນ ເກີນເດືອນ ຫຼື ໃນມື້",
@@ -158,6 +162,9 @@ const STATUS_LO: Record<string, string> = {
 const st = (s: string) => STATUS_LO[s] ?? s;
 
 const PATTERNS: [RegExp, (...m: string[]) => string][] = [
+  [/^(\d{4}-\d{2})'s payroll is submitted or closed — its period can no longer change$/, (m) => `ເງິນເດືອນ ${m} ສົ່ງອະນຸມັດ ຫຼື ປິດແລ້ວ — ປ່ຽນຮອບບໍ່ໄດ້`],
+  [/^it overlaps (\S+)'s period \(ends (\S+)\) — start on (\S+) or later$/, (m, e, s) => `ຊ້ອນກັບຮອບຂອງ ${m} (ສິ້ນສຸດ ${e}) — ເລີ່ມແຕ່ ${s} ເປັນຕົ້ນໄປ`],
+  [/^it overlaps (\S+)'s period \(starts (\S+)\) — end on (\S+) or earlier$/, (m, s, e) => `ຊ້ອນກັບຮອບຂອງ ${m} (ເລີ່ມ ${s}) — ສິ້ນສຸດບໍ່ເກີນ ${e}`],
   [/^(\d{4}-\d{2})'s payroll is closed — pick an open month$/, (m) => `ເງິນເດືອນ ${m} ປິດແລ້ວ — ເລືອກເດືອນທີ່ຍັງເປີດ`],
   [/^(\d{4}-\d{2})'s payroll is closed — this can no longer be removed$/, (m) => `ເງິນເດືອນ ${m} ປິດແລ້ວ — ລຶບບໍ່ໄດ້ອີກ`],
   [/^(\d{4}-\d{2})'s payroll is closed — cross-help for it can no longer be added$/, (m) => `ເງິນເດືອນ ${m} ປິດແລ້ວ — ເພີ່ມການຊ່ວຍຂ້າມພະແນກບໍ່ໄດ້ອີກ`],

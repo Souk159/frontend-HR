@@ -421,3 +421,11 @@ button.staff-chip:hover { background: rgba(242, 236, 221, 0.18); }
   .month-sheet .section-head h2 { display: block !important; font-size: 15px; margin-bottom: 4px; }
 }
 .month-table .mt-day em { display: block; font-style: normal; font-size: 9.5px; color: var(--gold); font-weight: 700; }
+
+/* payroll: the pay period line */
+.pay-period { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); font-size: 14px; }
+.pay-period .pp-label { color: var(--ink-soft); font-weight: 600; }
+.pay-period b { font-family: var(--font-code); }
+.pay-period .pp-days { color: var(--ink-soft); }
+.pay-period .mini-btn { margin-left: auto; }
+.land-row .pp-use { align-self: flex-end; margin-bottom: 14px; white-space: nowrap; padding: 9px 12px; }
