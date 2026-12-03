@@ -8,6 +8,7 @@ const PATHS: Record<string, string> = {
   "/hr/org-structure": "M10 3h4v4h-4zM3 17h5v4H3zM16 17h5v4h-5zM12 7v4M5.5 17v-3h13v3",
   "/hr/overview": "M4 20V10M10 20V4M16 20v-7M21 20H3",
   "/hr/attendance": "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+  "/hr/attendance-month": "M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M16 13h1M8 16.5h2M12 16.5h2",
   "/hr/overtime": "M6 3h12M6 21h12M7 3v3l5 6-5 6v3M17 3v3l-5 6 5 6v3",
   "/hr/cross-help": "M4 8h14l-3-3M20 16H6l3 3",
   "/hr/cross-help-history": "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 8v4l3 2",

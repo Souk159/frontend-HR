@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Avatar, DataState, EmptyRow, Field, Lede, SectionHead, Table, Tag, photoSrc } from "@/components/ui";
 import { useLang, tr } from "@/lib/i18n";
 import { fmtDate, fmtTime, hoursBetween, num, today } from "@/lib/format";
@@ -11,9 +12,20 @@ import { ScanPhotosModal } from "@/features/hr/components/ScanPhotosModal";
 
 type Row = Attendance & { missing?: boolean };
 
+// useSearchParams needs a Suspense boundary in a page
 export default function AttendancePage() {
+  return (
+    <Suspense>
+      <AttendanceDay />
+    </Suspense>
+  );
+}
+
+function AttendanceDay() {
   const { t } = useLang();
-  const [date, setDate] = useState(today());
+  // opened from the monthly sheet: /hr/attendance?date=YYYY-MM-DD
+  const asked = useSearchParams().get("date");
+  const [date, setDate] = useState(asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) ? asked : today());
   const [propertyId, setPropertyId] = useState("");
   const att = useAttendance(date);
   const depts = useDepartments();

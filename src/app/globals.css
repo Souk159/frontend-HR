@@ -368,3 +368,55 @@ button.staff-chip:hover { background: rgba(242, 236, 221, 0.18); }
 @media (max-width: 1250px) {
   .head-user { display: none; }
 }
+
+/* ── Monthly attendance sheet ── */
+.month-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ink-soft); margin: 0 0 12px; }
+.month-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.month-legend .mc { display: inline-block; width: 14px; height: 14px; border-radius: 4px; position: relative; }
+.month-wrap { padding: 0 !important; overflow: auto; max-height: calc(100vh - 290px); }
+.month-table { border-collapse: separate; border-spacing: 0; font-size: 12px; min-width: 100%; }
+.month-table th, .month-table td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; padding: 0; }
+.month-table thead th { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 8px 2px; font-weight: 600; color: var(--ink-soft); }
+.month-table .mt-day { min-width: 50px; }
+.month-table .mt-day b { display: block; font-size: 13px; color: var(--ink); }
+.month-table .mt-day span { font-size: 10.5px; }
+.month-table .mt-name { position: sticky; left: 0; z-index: 2; background: var(--paper); text-align: left; padding: 6px 12px; min-width: 210px; max-width: 240px; }
+.month-table thead .mt-name { z-index: 4; }
+.month-table .mt-name .person small { display: block; font-size: 11px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.month-table .mt-name .person b { font-size: 13px; white-space: nowrap; }
+.month-table .mt-tot { min-width: 54px; padding: 6px 4px; font-family: var(--font-code); font-weight: 600; }
+.month-table .mt-tot.warn { color: var(--clay); }
+.month-table .mt-group td { text-align: left; padding: 8px 12px; font-weight: 700; color: var(--ink); background: var(--sand); }
+.month-table .sun { background-image: linear-gradient(rgba(255, 159, 128, 0.06), rgba(255, 159, 128, 0.06)); }
+.month-table .today { box-shadow: inset 0 0 0 2px var(--gold); }
+.mc-cell { height: 40px; font-family: var(--font-code); font-size: 11px; line-height: 1.25; position: relative; }
+.mc-cell span { display: block; }
+.mc-cell.ok, .mc-cell.noout, .mc-cell.leave { cursor: pointer; }
+.mc-cell.ok, .mc.ok { background-color: rgba(107, 143, 113, 0.18); }
+.mc-cell.noout, .mc.noout { background-color: rgba(214, 140, 60, 0.22); }
+.mc-cell.leave, .mc.leave { background-color: rgba(91, 139, 214, 0.22); }
+.mc-cell.off, .mc.off { background: repeating-linear-gradient(45deg, rgba(128, 128, 128, 0.12) 0 4px, transparent 4px 8px); }
+.mc-cell:hover:not(.off):not(.none):not(.future) { outline: 2px solid var(--gold); outline-offset: -2px; }
+.mc-leave { font-family: var(--font-body); font-weight: 700; font-size: 11px; }
+.mc-manual, .mc.manual-dot::after { position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); content: ""; }
+.mc.manual-dot { border: 1px solid var(--line); }
+.punch-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.punch-list span { padding: 5px 10px; border-radius: 8px; background: var(--sand); border: 1px solid var(--line); font-size: 13px; }
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  .side-nav, .page-head, .no-print, .side-scrim, .month-legend + .lede { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .hr-app { display: block; }
+  .hr-main { padding: 0 !important; }
+  .month-wrap { max-height: none; overflow: visible; box-shadow: none !important; background: #fff !important; border: none !important; backdrop-filter: none !important; }
+  .month-table { font-size: 8.5px; }
+  .month-table th, .month-table td, .month-table .mt-name, .month-table thead th, .month-table .mt-group td { background: #fff !important; color: #000 !important; border-color: #bbb !important; position: static; }
+  .month-table .mt-day { min-width: 0; }
+  .mc-cell { height: auto; padding: 2px 0; }
+  .mc-cell.ok { background: #e8f2e9 !important; } .mc-cell.noout { background: #fbe9d4 !important; } .mc-cell.leave { background: #e1ebfb !important; }
+  .avatar-img, .avatar-initials, .avatar-btn { display: none !important; }
+  /* paper is white: every word of the sheet in black */
+  .month-sheet, .month-sheet * { color: #000 !important; text-shadow: none !important; }
+  .month-sheet .section-head h2 { display: block !important; font-size: 15px; margin-bottom: 4px; }
+}

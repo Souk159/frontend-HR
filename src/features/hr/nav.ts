@@ -33,6 +33,7 @@ export const HR_NAV: NavItem[] = [
   { href: "/hr/overview", label: "tb_hr_overview", icon: "📊", group: "people", needs: "overview" },
 
   { href: "/hr/attendance", label: "tb_attendance", icon: "🕘", group: "time", needs: "attendance" },
+  { href: "/hr/attendance-month", label: "tb_attendance_month", icon: "🗓️", group: "time", needs: "attendance" },
   { href: "/hr/overtime", label: "tb_overtime", icon: "⏳", group: "time", needs: "overtime" },
   { href: "/hr/cross-help", label: "tb_cross_help", icon: "📞", group: "time", needs: "cross_help" },
   { href: "/hr/cross-help-history", label: "tb_cross_help_history", icon: "🗂️", group: "time", needs: "cross_help" },

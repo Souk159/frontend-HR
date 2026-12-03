@@ -11,6 +11,7 @@ import { allowedNav, homeHref, NAV_GROUPS, onPage } from "@/features/hr/nav";
 import { ROLE_LABELS } from "@/features/hr/utils";
 import { ChangePasswordModal } from "@/features/hr/components/ChangePasswordModal";
 import { NavIcon } from "@/features/hr/NavIcon";
+import { readStored, useStoredChoice, writeStored } from "@/lib/useStoredChoice";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const COLLAPSE_KEY = "yorsys.hr.sidebarCollapsed";
@@ -30,22 +31,10 @@ export function HRShell({ children }: { children: ReactNode }) {
   const [pwOpen, setPwOpen] = useState(false);
   const [find, setFind] = useState("");
   // computers: the sidebar folds to icons only; the choice is kept on this computer
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useStoredChoice(() => readStored(COLLAPSE_KEY) === "1", false);
   const findRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    try {
-      setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
-    } catch {
-      /* storage off: start open */
-    }
-  }, []);
   function toggleCollapsed(next = !collapsed) {
-    setCollapsed(next);
-    try {
-      localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
-    } catch {
-      /* storage off: not remembered */
-    }
+    writeStored(COLLAPSE_KEY, next ? "1" : "0");
   }
   const current = nav.find((n) => onPage(pathname, n.href));
   const currentGroup = NAV_GROUPS.find((g) => g.id === current?.group);
