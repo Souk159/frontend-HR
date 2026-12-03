@@ -1,0 +1,111 @@
+/*
+ * Yorsys "glass in the forest" theme — the resort sits in the middle of nature.
+ * Loaded after globals.css: the variables turn dark (light text on frosted glass
+ * over a forest backdrop), and the few places that used the old dark green or
+ * sand as a fill get glass or gold instead. Same theme as Yorsys Desktop / POS.
+ */
+:root {
+  color-scheme: dark; /* date pickers, scrollbars and dropdowns follow */
+  --jade: #f4f1e8;          /* was the brand dark green: now the text / heading colour */
+  --jade-light: #2e5a46;
+  --gold: #e9c977;
+  --gold-light: #f3d98f;
+  --gold-dark: #f3d98f;
+  --sand: rgba(255, 255, 255, 0.07);
+  --paper: rgba(255, 255, 255, 0.08);
+  --clay: #ff9f80;
+  --moss: #7fd6b8;
+  --ink: #f4f1e8;
+  --ink-soft: rgba(244, 241, 232, 0.74);
+  --line: rgba(255, 255, 255, 0.16);
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  --gblur: 18px;
+  --glass-strong: rgba(16, 38, 29, 0.82);
+  --on-gold: #10231e;
+}
+
+/* the forest */
+html { background-color: #0c1e16; }
+body {
+  color: var(--ink);
+  background:
+    url("/forest.svg") bottom / 100% 42vh no-repeat,
+    linear-gradient(112deg, transparent 28%, rgba(255, 226, 160, 0.10) 36%, transparent 44%),
+    linear-gradient(104deg, transparent 50%, rgba(255, 226, 160, 0.07) 56%, transparent 62%),
+    radial-gradient(ellipse at 78% -8%, rgba(255, 214, 140, 0.45), transparent 46%),
+    radial-gradient(circle at 8% 28%, rgba(132, 178, 112, 0.28), transparent 40%),
+    radial-gradient(circle at 92% 68%, rgba(52, 126, 112, 0.36), transparent 42%),
+    linear-gradient(180deg, #2a4a36 0%, #16301f 55%, #0c1e16 100%);
+  background-attachment: fixed;
+}
+.hr-app { background: transparent; }
+
+/* frosted glass surfaces */
+.card, .kpi-card, .app-window, .page-head, .modal-box, .login-card, .side-nav, .app-topbar, .subtab-bar, .land-row, .quick-btn, .attn-btn, .bell, .check-pill {
+  -webkit-backdrop-filter: blur(var(--gblur)) saturate(150%);
+  backdrop-filter: blur(var(--gblur)) saturate(150%);
+}
+.card, .kpi-card { background: rgba(255, 255, 255, 0.085); border-color: var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
+.hr-main .card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
+.side-nav { background: rgba(8, 24, 17, 0.55); color: var(--ink); border-right: 1px solid var(--line); }
+.page-head { background: rgba(12, 30, 22, 0.55); border-bottom-color: var(--line); }
+.app-topbar { background: rgba(8, 24, 17, 0.6); color: var(--ink); }
+.subtab-bar { background: rgba(255, 255, 255, 0.05); }
+.modal-overlay { background: rgba(6, 18, 13, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.modal-box { background: var(--glass-strong); border: 1px solid var(--line); }
+.land-row { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); }
+
+/* the old dark-green fills: gold buttons, glass panels */
+.submit-btn, .add-line-btn, .signin-btn, .modal-wide-btn, .pay-open, .todo-tabs button.active,
+.page-head .lang-toggle button.active, .lang-toggle button.active, .pay-steps li.next span {
+  background: var(--gold); color: var(--on-gold); border-color: var(--gold);
+}
+.submit-btn, .add-line-btn, .signin-btn, .modal-wide-btn, .pay-open { box-shadow: 0 8px 20px rgba(198, 155, 61, 0.25); }
+.modal-wide-btn.danger { background: var(--clay); color: var(--on-gold); }
+button.ok, .pay-steps li.done span { background: var(--moss); color: var(--on-gold); border-color: var(--moss); }
+button.no { background: rgba(255, 159, 128, 0.1); }
+.kpi-card.dark, .pay-hero { background: rgba(8, 24, 17, 0.55); border-color: var(--line); color: var(--ink); }
+.kpi-card.dark .kpi-val { color: var(--ink); }
+.avatar, .side-mark, .login-mark { background: linear-gradient(135deg, var(--gold), #2e8c70); color: var(--on-gold); }
+.lang-toggle button, .back-link, .side-search input { color: var(--ink); }
+.side-search { background: rgba(255, 255, 255, 0.06); }
+.side-toggle { color: var(--ink); }
+
+/* fields */
+.field input, .field select, .field textarea, .inline-input, .land-row .field input, .land-row .field select {
+  background: rgba(0, 0, 0, 0.22); border-color: var(--line); color: var(--ink);
+}
+.field input:focus, .field select:focus { background: rgba(0, 0, 0, 0.3); }
+input::placeholder, textarea::placeholder { color: rgba(244, 241, 232, 0.5); }
+select option { background: #16301f; color: #f4f1e8; }
+
+/* tables */
+table.inv-table th { border-bottom-color: rgba(233, 201, 119, 0.55); }
+table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
+
+/* status tags and notices on dark glass */
+.tag-low { background: rgba(255, 159, 128, 0.2); color: #ffb9a1; }
+.tag-ok { background: rgba(127, 214, 184, 0.2); color: #9ff0d2; }
+.tag-pending { background: rgba(233, 201, 119, 0.2); color: #f3d98f; }
+.tag-muted { background: rgba(255, 255, 255, 0.08); color: var(--ink-soft); }
+.form-error { background: rgba(255, 159, 128, 0.18); color: #ffb9a1; }
+.attn-icon { background: rgba(255, 255, 255, 0.08); }
+.attn-icon.leave { background: rgba(233, 201, 119, 0.2); }
+.attn-icon.warn { background: rgba(255, 190, 120, 0.2); }
+.attn-icon.low { background: rgba(255, 159, 128, 0.22); }
+.attn-icon.info { background: rgba(127, 214, 184, 0.2); }
+.hint.warn, .c-clay { color: #ffb9a1; }
+.hint.match, .c-moss { color: #9ff0d2; }
+
+/* sign-in page: the same forest */
+.login-wrap { background: transparent; }
+.login-card { background: var(--glass-strong); border: 1px solid var(--line); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 10px; }
+
+@media (max-width: 900px) {
+  :root { --gblur: 10px; }
+  .side-nav { background: rgba(8, 24, 17, 0.92); }
+  body { background-attachment: scroll; }
+}

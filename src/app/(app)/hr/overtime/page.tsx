@@ -72,7 +72,7 @@ function DayChips({ data, current, onPick }: { data: OTDay; current: string; onP
           key={d.date}
           type="button"
           className="mini-btn"
-          style={d.date === current ? { background: "var(--jade)", color: "var(--sand)" } : undefined}
+          style={d.date === current ? { background: "var(--gold)", color: "var(--on-gold)" } : undefined}
           onClick={() => onPick(d.date)}
         >
           {fmtDate(d.date)} · {d.people} {d.finalized ? "✓" : "…"}

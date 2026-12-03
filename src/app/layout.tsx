@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Mono, Inter, Noto_Sans_Lao } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
+import "./glass.css"; // forest + frosted-glass theme (same as Yorsys Desktop / POS)
 
 // Same font stack as the prototype
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
