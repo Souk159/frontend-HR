@@ -82,7 +82,7 @@ const ROLES: Record<string, [string, string]> = {
   hr_manager: ["HR Manager", "ຜູ້ຈັດການ HR"], hr_coordinator: ["HR Coordinator", "ຜູ້ປະສານງານ HR"],
   cashier: ["Cashier", "ແຄັດເຊຍ"], cashier_manager: ["Cashier Manager", "ຫົວໜ້າແຄັດເຊຍ"], kitchen: ["Kitchen", "ຄົວ"],
   fnb_manager: ["F&B Manager", "ຜູ້ຈັດການ F&B"], inventory: ["Inventory", "ສາງ"], accountant: ["Accountant", "ບັນຊີ"],
-  assistant: ["Accountant Assistant", "ຜູ້ຊ່ວຍບັນຊີ"], front_office: ["Front Office", "ໜ້າຮ້ານ"],
+  assistant: ["Accountant Assistant", "ຜູ້ຊ່ວຍບັນຊີ"], front_office: ["Front Office", "ພະແນກຕ້ອນຮັບ"], housekeeping: ["Housekeeping", "ແມ່ບ້ານ"],
   cfo: ["CFO", "CFO"], purchasing: ["Purchasing", "ຈັດຊື້"],
 };
 export const roleLabel = (r: string) => (ROLES[r] ? tr(ROLES[r][0], ROLES[r][1]) : r);

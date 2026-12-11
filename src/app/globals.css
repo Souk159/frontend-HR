@@ -598,3 +598,51 @@ tr.row-sub td { font-weight: 600; color: var(--ink-soft); background: var(--pape
 .admin-add .mini-btn { margin-bottom: 12px; padding: 8px 12px; }
 .table-scroll { overflow-x: auto; }
 @media (max-width: 1000px) { .admin-grid { grid-template-columns: 1fr; } }
+
+/* ── Front Office (hotel) ── */
+.pill-select { background: transparent; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; padding: 0 2px; max-width: 220px; }
+.pill-select option { color: var(--ink); background: var(--paper); }
+.fo-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 12px; align-items: end; margin-bottom: 10px; }
+.fo-form > .mini-btn { margin-bottom: 12px; justify-self: start; padding: 8px 14px; }
+.fo-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.fo-total { justify-content: space-between; align-items: center; font-weight: 600; }
+.check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin: 4px 14px 4px 0; cursor: pointer; }
+.check-group { margin-bottom: 10px; }
+.check-group h4 { margin: 8px 0 4px; font-size: 12.5px; color: var(--gold); }
+.row-click { cursor: pointer; }
+.row-click:hover td { background: rgba(198, 155, 61, 0.08); }
+.empty-note { padding: 22px; text-align: center; color: var(--ink-soft); }
+.room-chip { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.room-chip.rs-ready { background: var(--moss); color: #fff; }
+.room-chip.rs-dirty { background: var(--clay); color: #fff; }
+.room-chip.rs-check { background: var(--gold); color: #1b1b1b; }
+.room-chip.rs-ooo { background: rgba(34, 48, 44, 0.75); color: #fff; }
+.room-chip.rs-closed { background: #5b6b65; color: #fff; }
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.room-card { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); color: inherit; font: inherit; cursor: pointer; }
+.room-card b { font-size: 18px; font-family: var(--font-display); }
+.room-card:hover { border-color: var(--gold); }
+div.room-card { cursor: default; }
+.room-card.rs-dirty { border-left: 4px solid var(--clay); }
+.room-card.rs-check { border-left: 4px solid var(--gold); }
+.room-card.rs-ready { border-left: 4px solid var(--moss); }
+.room-card.rs-ooo, .room-card.rs-closed { border-left: 4px solid var(--ink-soft); opacity: 0.85; }
+.fo-cal { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+.fo-cal th, .fo-cal td { border: 1px solid var(--line); padding: 5px 4px; text-align: center; white-space: nowrap; }
+.fo-cal th:first-child, .fo-cal td:first-child { text-align: left; padding-left: 8px; font-weight: 600; min-width: 90px; }
+.fo-cal th.we { background: rgba(198, 155, 61, 0.1); }
+.fo-cal tr.sel td { background: rgba(198, 155, 61, 0.14); }
+.fo-cal td.c { font-weight: 600; color: var(--moss); }
+.fo-cal td.full { color: var(--clay); }
+.fo-cal td.free { cursor: pointer; }
+.fo-cal td.free:hover { background: rgba(107, 143, 113, 0.15); }
+.fo-cal td.closed { background: repeating-linear-gradient(45deg, rgba(91, 107, 101, 0.12) 0 6px, transparent 6px 12px); }
+.fo-cal td.bk-cell { padding: 2px; }
+.fo-cal .bk { width: 100%; border: 0; border-radius: 6px; padding: 5px 6px; font: inherit; font-size: 11px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.fo-cal .bk.confirmed { background: rgba(198, 155, 61, 0.3); color: var(--ink); }
+.fo-cal .bk.checked_in { background: var(--moss); color: #fff; }
+.trend-bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--gold); vertical-align: middle; margin-left: 6px; }
+.doc-preview { background: #fff; color: #000; }
+.fo-stack { display: flex; flex-direction: column; gap: 0; }
+.fo-stack > .land-row .check-inline { align-self: center; }
+.fo-stack > .fo-total { margin-top: 4px; }

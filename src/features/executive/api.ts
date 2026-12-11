@@ -40,8 +40,8 @@ export const useOverview = (date: string, property: string) =>
   useQuery({ queryKey: ["exec", "overview", date, property], queryFn: () => api.get<Overview>(`/exec/overview${q({ date, property })}`) });
 export const useFinDetail = (mode: string, month: string, year: string, property: string) =>
   useQuery({ queryKey: ["exec", "fin", mode, month, year, property], queryFn: () => api.get<{ mode: string; rows: FinRow[] }>(`/exec/fin-detail${q({ mode, month, year, property })}`) });
-export const usePmsPerf = (p: { mode: string; from?: string; to?: string; year?: string; property?: string; seg?: string }) =>
-  useQuery({ queryKey: ["exec", "pms", p], queryFn: () => api.get<PmsPerf>(`/exec/pms${q({ ...p, all: p.property ? undefined : "1" })}`) });
+export const usePmsPerf = (p: { mode: string; from?: string; to?: string; year?: string; property?: string; seg?: string }, base = "/exec/pms") =>
+  useQuery({ queryKey: ["exec", "pms", base, p], queryFn: () => api.get<PmsPerf>(`${base}${q({ ...p, all: p.property ? undefined : "1" })}`) });
 export const useCoupons = () => useQuery({ queryKey: ["exec", "coupons"], queryFn: () => api.get<Coupon[]>("/exec/coupons") });
 export const useAuditAll = (module: string) => useQuery({ queryKey: ["exec", "audit", module], queryFn: () => api.get<AuditRow[]>(`/fin/audit?module=${encodeURIComponent(module)}`) });
 
