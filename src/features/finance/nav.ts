@@ -16,9 +16,10 @@ export function financeGroups(): ShellGroup[] {
 export type AssistantPages = { assets: boolean; costs: boolean; projects: boolean };
 
 /** assistant: the Accountant Assistant only adds, on the pages granted to them. */
-export function financeNav(assistant: AssistantPages | null): ShellItem[] {
+export function financeNav(assistant: AssistantPages | null, role = ""): ShellItem[] {
   const all: (ShellItem & { page?: keyof AssistantPages })[] = [
     { href: "/finance/dashboard", label: tr("Dashboard", "ໜ້າຫຼັກ"), group: "home" },
+    { href: "/finance/cfo", label: tr("CFO dashboard", "ໜ້າຫຼັກ CFO"), group: "home" },
     { href: "/finance/costs", label: tr("Cost entry", "ບັນທຶກຕົ້ນທຶນ"), group: "record", page: "costs" },
     { href: "/finance/revenue", label: tr("Revenue entry", "ບັນທຶກລາຍຮັບ"), group: "record" },
     { href: "/finance/projects", label: tr("Project cost", "ຕົ້ນທຶນໂຄງການ"), group: "record", page: "projects" },
@@ -40,5 +41,9 @@ export function financeNav(assistant: AssistantPages | null): ShellItem[] {
     { href: "/finance/settings", label: tr("Bank, tax & prices", "ທະນາຄານ, ອາກອນ ແລະ ລາຄາ"), group: "settings" },
     { href: "/finance/assistants", label: tr("Assistant access", "ສິດຜູ້ຊ່ວຍ"), group: "settings" },
   ];
-  return all.filter((n) => !assistant || (n.page && assistant[n.page]));
+  const cfoView = ["cfo", "owner", "admin"].includes(role);
+  const list = all.filter((n) => (!assistant || (n.page && assistant[n.page])) && (n.href !== "/finance/cfo" || cfoView));
+  // v249: the CFO's home is the CFO dashboard
+  if (role === "cfo") list.sort((a, b) => (a.href === "/finance/cfo" ? -1 : b.href === "/finance/cfo" ? 1 : 0));
+  return list;
 }

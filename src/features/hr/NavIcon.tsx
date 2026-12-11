@@ -109,6 +109,8 @@ const PATHS: Record<string, string> = {
   "/purchasing": "M3 4h2l2.5 11h11L21 7H6.5M10 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01",
   "/outlets": "M4 10h16l-1-5H5zM5 10v10h14V10M9 20v-5h6v5",
   "/admin": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+  "/hod": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 12-5M15 17l2 2 4-4",
+  "/finance/cfo": "M3 12l9-8 9 8M5 10v10h14V10M10 20v-6h4v6",
   "/admin/accounts": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
   "/admin/setup": "M4 10h16l-1-5H5zM5 10v10h14V10M9 20v-5h6v5",
   "/admin/approval-settings": "M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z",

@@ -17,7 +17,7 @@ const COLLAPSE_KEY = "yorsys.hr.sidebarCollapsed";
 export type ShellItem = { href: string; label: string; group: string; icon?: string; badge?: number };
 export type ShellGroup = { id: string; label: string };
 
-export type Workspace = { id: "executive" | "hr" | "finance" | "inventory" | "purchasing" | "outlets" | "admin"; href: string; add_only?: boolean; stock_only?: boolean; pages?: { assets: boolean; costs: boolean; projects: boolean } };
+export type Workspace = { id: "executive" | "hr" | "finance" | "inventory" | "purchasing" | "outlets" | "admin" | "hod"; href: string; add_only?: boolean; stock_only?: boolean; pages?: { assets: boolean; costs: boolean; projects: boolean } };
 export type WorkspacesInfo = { role: string; username: string; full_name: string; workspaces: Workspace[] };
 
 export const useWorkspaces = () =>
@@ -31,6 +31,7 @@ const WS_LABEL: Record<Workspace["id"], [string, string, string]> = {
   inventory: ["Inventory", "ສາງ", "Stock & purchasing"],
   purchasing: ["Purchasing", "ຈັດຊື້", "Buying for the group"],
   outlets: ["Outlets", "ຈຸດຂາຍ", "Cashier & F&B management"],
+  hod: ["HOD", "HOD", "My department approvals"],
 };
 export const workspaceName = (id: Workspace["id"]) => tr(WS_LABEL[id][0], WS_LABEL[id][1]);
 

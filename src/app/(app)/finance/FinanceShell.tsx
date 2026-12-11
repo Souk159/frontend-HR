@@ -16,7 +16,7 @@ export function FinanceShell({ children }: { children: ReactNode }) {
   const fin = ws.data?.workspaces.find((w) => w.id === "finance");
   const addOnly = !!fin?.add_only;
   const assistant = addOnly ? (fin?.pages ?? { assets: false, costs: true, projects: false }) : null;
-  const nav = fin ? financeNav(assistant) : [];
+  const nav = fin ? financeNav(assistant, ws.data?.role) : [];
   const costMsgs = useCostMessages(false, !!fin && !addOnly);
   const revMsgs = useRevenueMessages(false, !!fin && !addOnly);
   const waiting = (costMsgs.data?.length ?? 0) + (revMsgs.data?.length ?? 0);

@@ -43,9 +43,9 @@ export function OutletFilter({ value, onChange, allLabel }: { value: string; onC
  * Requests sent for approval (v249 OTHER_REQ): who still has to sign, the status,
  * and Approve / Deny for whoever may sign now (HOD, GM, COO, CEO per the rule).
  */
-export function RequestsTable({ rows, showType = true }: { rows: OtherRequest[]; showType?: boolean }) {
+export function RequestsTable({ rows, showType = true, signBase }: { rows: OtherRequest[]; showType?: boolean; signBase?: string }) {
   const dlg = useDialogs();
-  const sign = useSignRequest();
+  const sign = useSignRequest(signBase);
   const [busy, setBusy] = useState("");
   async function decide(r: OtherRequest, approve: boolean) {
     setBusy(r.id);

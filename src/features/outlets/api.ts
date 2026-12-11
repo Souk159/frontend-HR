@@ -124,7 +124,12 @@ export const useDeleteCategory = () => useMgrMutation((id: number) => api.del(`/
 export const useRequestAddon = () => useMgrMutation((b: { name: string; price: number; outlet_id: string | null }) => api.post<{ status: string }>("/mgr/addons/request", b));
 export const useDeleteAddon = () => useMgrMutation((id: number) => api.del(`/mgr/addons/${id}`));
 export const useRequestRecipe = () => useMgrMutation(({ id, lines }: { id: string; lines: { item_id: string; qty: number }[] }) => api.post<{ status: string }>(`/mgr/recipes/${id}/request`, { lines }));
-export const useSignRequest = () => useMgrMutation(({ id, approve, note }: { id: string; approve: boolean; note?: string }) => api.post<{ status: string }>(`/mgr/requests/${id}/sign`, { approve, note }));
+/** base: "/mgr/requests" (managers) or "/hod/requests" (v249 My department approvals) */
+export const useSignRequest = (base = "/mgr/requests") =>
+  useMgrMutation(({ id, approve, note }: { id: string; approve: boolean; note?: string }) => api.post<{ status: string }>(`${base}/${id}/sign`, { approve, note }));
+/** v249 hod-other: requests from my department waiting for me as Head of Department (all = my history). */
+export const useHodRequests = (all: boolean) =>
+  useQuery({ queryKey: ["mgr", "hod", all], queryFn: () => api.get<OtherRequest[]>(`/hod/requests${all ? "?status=all" : ""}`), refetchInterval: 60_000 });
 export const useEditTable = () => useMgrMutation(({ id, ...b }: { id: string; name: string; zone: string; outlet_id: string; seats: number }) => api.put(`/mgr/tables/${id}`, b));
 export const useDeleteTable = () => useMgrMutation((id: string) => api.del(`/mgr/tables/${id}`));
 export const useRequestTable = () => useMgrMutation((b: { name: string; zone: string; outlet_id: string; seats: number }) => api.post<{ status: string }>("/mgr/tables/request", b));
