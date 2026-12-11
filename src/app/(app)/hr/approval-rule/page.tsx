@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { DataState, Lede, SectionHead, Table, useDialogs } from "@/components/ui";
 import { useLang, tr } from "@/lib/i18n";
 import { useApprovalRules, useRequestApprovalRules } from "@/features/hr/api";
@@ -8,11 +8,14 @@ import type { ApprovalMode, ApprovalRule } from "@/features/hr/types";
 import { requestOutcome, ruleLabel } from "@/features/hr/utils";
 
 const SIGNERS = [
+  { role: "hod", label: "HOD" },
   { role: "gm", label: "GM" },
   { role: "coo", label: "COO" },
   { role: "ceo", label: "CEO" },
 ];
 // a function so the labels follow the chosen language
+const GROUP = (g?: string) =>
+  g === "purchasing" ? tr("Purchasing", "ຈັດຊື້") : g === "other" ? tr("Other departments (HOD = the requester's Head of Department, set by Admin)", "ພະແນກອື່ນ (HOD = ຫົວໜ້າພະແນກຂອງຜູ້ຂໍ, Admin ເປັນຜູ້ຕັ້ງ)") : "HR";
 const MODES = (): { value: ApprovalMode; label: string }[] => [
   { value: "any", label: tr("Any one ticked role is enough", "ຄົນໃດຄົນໜຶ່ງທີ່ tick ອະນຸມັດກໍພໍ") },
   { value: "all", label: tr("All ticked roles must approve", "ທຸກບົດບາດທີ່ tick ຕ້ອງອະນຸມັດ") },
@@ -27,7 +30,7 @@ export default function ApprovalRulePage() {
     <div className="subview">
       <SectionHead title={t("sh_approval_rule")} />
       <Lede>
-        {tr("For each kind of request, tick which role(s) must approve it — GM, COO, and/or CEO — and whether one of them is enough or all of them are needed. New requests of that type route to exactly the roles ticked here; requests already waiting keep the rule they were sent with. Changing anything on this page needs COO or CEO sign-off before it takes effect. Owner and Admin can always decide.", "ແຕ່ລະປະເພດຄຳຂໍ ໃຫ້ tick ບົດບາດທີ່ຕ້ອງອະນຸມັດ — GM, COO ແລະ/ຫຼື CEO — ແລະ ເລືອກວ່າຄົນດຽວພໍ ຫຼື ຕ້ອງທຸກຄົນ. ຄຳຂໍໃໝ່ຈະໄປຫາບົດບາດທີ່ tick ນີ້; ຄຳຂໍທີ່ລໍຖ້າຢູ່ໃຊ້ກົດເກົ່າ. ການປ່ຽນໃນໜ້ານີ້ຕ້ອງໃຫ້ COO ຫຼື CEO ອະນຸມັດ. ເຈົ້າຂອງ ແລະ Admin ອະນຸມັດໄດ້ສະເໝີ.")}
+        {tr("For each kind of request, tick which role(s) must approve it — the department's HOD, GM, COO, and/or CEO — and whether one of them is enough or all of them are needed. New requests of that type route to exactly the roles ticked here; requests already waiting keep the rule they were sent with. Changing anything on this page needs COO or CEO sign-off before it takes effect. Owner and Admin can always decide.", "ແຕ່ລະປະເພດຄຳຂໍ ໃຫ້ tick ບົດບາດທີ່ຕ້ອງອະນຸມັດ — ຫົວໜ້າພະແນກ (HOD), GM, COO ແລະ/ຫຼື CEO — ແລະ ເລືອກວ່າຄົນດຽວພໍ ຫຼື ຕ້ອງທຸກຄົນ. ຄຳຂໍໃໝ່ຈະໄປຫາບົດບາດທີ່ tick ນີ້; ຄຳຂໍທີ່ລໍຖ້າຢູ່ໃຊ້ກົດເກົ່າ. ການປ່ຽນໃນໜ້ານີ້ຕ້ອງໃຫ້ COO ຫຼື CEO ອະນຸມັດ. ເຈົ້າຂອງ ແລະ Admin ອະນຸມັດໄດ້ສະເໝີ.")}
       </Lede>
       <DataState loading={rules.isLoading} error={rules.error}>
         {rules.data && <RulesTable key={JSON.stringify(rules.data.rules)} rules={rules.data.rules} pending={rules.data.pending_change} />}
@@ -63,17 +66,21 @@ function RulesTable({ rules, pending }: { rules: ApprovalRule[]; pending: string
       <div className="card">
         <Table head={[tr("Request", "ຄຳຂໍ"), ...SIGNERS.map((s) => s.label), tr("Approval needed?", "ຕ້ອງອະນຸມັດບໍ?")]}>
           {draft.map((r, i) => (
-            <tr key={r.type} style={changed.includes(r) ? { background: "var(--sand)" } : undefined}>
+            <Fragment key={r.type}>
+            {(r.group ?? "hr") !== (draft[i - 1]?.group ?? (i ? "hr" : "")) && (
+              <tr className="row-sub"><td colSpan={SIGNERS.length + 2}>{GROUP(r.group)}</td></tr>
+            )}
+            <tr style={changed.includes(r) ? { background: "var(--sand)" } : undefined}>
               <td style={{ maxWidth: 380 }}>{ruleLabel(r.type, r.label)}</td>
               {SIGNERS.map((s) => (
                 <td key={s.role} style={{ textAlign: "center" }}>
-                  <input
+                  {s.role === "hod" && !r.hod_ok ? <span className="c-soft">—</span> : <input
                     type="checkbox"
                     aria-label={`${s.label} approves ${r.label}`}
                     checked={r.roles.includes(s.role)}
                     disabled={r.mode === "none"}
                     onChange={(e) => toggle(i, s.role, e.target.checked)}
-                  />
+                  />}
                 </td>
               ))}
               <td>
@@ -86,6 +93,7 @@ function RulesTable({ rules, pending }: { rules: ApprovalRule[]; pending: string
                 </select>
               </td>
             </tr>
+            </Fragment>
           ))}
         </Table>
         <div className="land-row" style={{ marginTop: 10 }}>

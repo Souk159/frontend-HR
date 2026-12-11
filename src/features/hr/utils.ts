@@ -21,6 +21,7 @@ const APPROVAL_LABELS: Record<string, [string, string]> = {
   work_rules_change: ["Work rules change", "ປ່ຽນກົດລະບຽບການເຮັດວຽກ"],
   employee_profile_change: ["Employee profile change", "ແກ້ຂໍ້ມູນພະນັກງານ"],
   resignation: ["Resignation", "ລາອອກ"],
+  bonus_assignment: ["Bonus assignment", "ເລືອກຄົນໄດ້ໂບນັດ"],
   meal_quota_change: ["Meal quota change", "ປ່ຽນໂຄຕາອາຫານ"],
   leave_request: ["Leave request", "ຄຳຂໍລາພັກ"],
   part_time_day: ["Part-time day", "ພາທາມປະຈຳມື້"],
@@ -45,6 +46,7 @@ const RULE_LABELS_LO: Record<string, string> = {
   payroll_submission: "HR ສົ່ງເງິນເດືອນປະຈຳເດືອນ ກ່ອນສົ່ງໃຫ້ບັນຊີ",
   close_payroll_month: "ປິດເດືອນເງິນເດືອນ ເພື່ອບໍ່ໃຫ້ແກ້ໄຂໄດ້ອີກ",
   employee_profile_change: "HR ແກ້ຂໍ້ມູນພະນັກງານ — ເງິນເດືອນ, ໂບນັດ, ສະຖານະ ແລະ ອື່ນໆ",
+  bonus_assignment: "HR ເລືອກວ່າໃຜໄດ້ໂບນັດແຕ່ລະປະເພດ (ປະເພດໂບນັດ → ເລືອກຄົນ)",
   resignation: "ບັນທຶກພະນັກງານລາອອກ ແລະ ກຳນົດຊົ່ວໂມງສຸດທ້າຍ",
   new_department: "ສ້າງພະແນກໃໝ່",
   department_edit: "ປ່ຽນຊື່ ຫຼື ປິດພະແນກ",
@@ -57,6 +59,11 @@ const RULE_LABELS_LO: Record<string, string> = {
   employee_transfer: "ຍ້າຍພະນັກງານໄປພະແນກ ຫຼື ຣີສອດອື່ນ",
   service_charge_eligibility_change: "ປ່ຽນວ່າພະນັກງານໄດ້ຄ່າບໍລິການບໍ່, ຫຼື ໄດ້ສ່ວນເຕັມ / ຕາມຊົ່ວໂມງ",
   benefit_eligibility_change: "HR ໝາຍ / ຍົກເລີກ ສະຫວັດດີການ (ລາພັກປະຈຳປີ, ວັນພັກລັດຖະການ, ວັນພັກປະຈຳອາທິດ) ໃຫ້ພະນັກງານຄົນໜຶ່ງ",
+  procurement_plan: "ແຜນຈັດຊື້ (ສາງຂໍໃຫ້ຈັດຊື້ຊື້ສິນຄ້າ)",
+  new_menu_item: "ເມນູໃໝ່",
+  new_menu_addon: "ຕົວເລືອກເສີມເມນູໃໝ່",
+  recipe_change: "ປ່ຽນສູດອາຫານ",
+  new_table: "ໂຕະໃໝ່",
   benefit_rule_change: "ປ່ຽນໄລຍະທີ່ພະນັກງານຕ້ອງເຮັດວຽກ ກ່ອນໄດ້ລາພັກປະຈຳປີ / ວັນພັກລັດຖະການ / ວັນພັກປະຈຳອາທິດ",
 };
 export const ruleLabel = (type: string, english: string) => tr(english, RULE_LABELS_LO[type] ?? english);
@@ -75,7 +82,8 @@ const ROLES: Record<string, [string, string]> = {
   hr_manager: ["HR Manager", "ຜູ້ຈັດການ HR"], hr_coordinator: ["HR Coordinator", "ຜູ້ປະສານງານ HR"],
   cashier: ["Cashier", "ແຄັດເຊຍ"], cashier_manager: ["Cashier Manager", "ຫົວໜ້າແຄັດເຊຍ"], kitchen: ["Kitchen", "ຄົວ"],
   fnb_manager: ["F&B Manager", "ຜູ້ຈັດການ F&B"], inventory: ["Inventory", "ສາງ"], accountant: ["Accountant", "ບັນຊີ"],
-  assistant: ["Assistant", "ຜູ້ຊ່ວຍ"], front_office: ["Front Office", "ໜ້າຮ້ານ"],
+  assistant: ["Accountant Assistant", "ຜູ້ຊ່ວຍບັນຊີ"], front_office: ["Front Office", "ໜ້າຮ້ານ"],
+  cfo: ["CFO", "CFO"], purchasing: ["Purchasing", "ຈັດຊື້"],
 };
 export const roleLabel = (r: string) => (ROLES[r] ? tr(ROLES[r][0], ROLES[r][1]) : r);
 /** ROLE_LABELS[r] — kept for existing callers. */

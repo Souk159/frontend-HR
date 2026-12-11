@@ -9,11 +9,15 @@ import {
   useCostLines,
   useCreateBonusType,
   useDeleteBonusType,
+  useBonusPeople,
+  useDepartments,
   useOutlets,
+  useStaff,
   useUpdateBonusType,
   type BonusTypeInput,
 } from "@/features/hr/api";
 import type { BonusKind, BonusType } from "@/features/hr/types";
+import { employmentLabel, employmentTypes, requestOutcome } from "@/features/hr/utils";
 
 /** Prototype v168 hr-bonustypes — replaces the activities bonus. */
 export default function BonusTypesPage() {
@@ -21,6 +25,7 @@ export default function BonusTypesPage() {
   const [month, setMonth] = useState(thisMonth());
   const list = useBonusTypes(month);
   const [editing, setEditing] = useState<BonusType | null>(null);
+  const [picking, setPicking] = useState<BonusType | null>(null);
   return (
     <div className="subview">
       <SectionHead title={t("sh_bonus_types")} />
@@ -35,12 +40,15 @@ export default function BonusTypesPage() {
         <Table head={[tr("Bonus name", "ຊື່ໂບນັດ"), tr("Kind / rule", "ແບບ / ກົດ"), `Pool — ${fmtMonth(month)}`, tr("Employees ticked", "ຈຳນວນຄົນທີ່ tick"), ""]}>
           {(list.data ?? []).length === 0 && <EmptyRow cols={5}>{tr("No bonus types created yet.", "ຍັງບໍ່ມີປະເພດໂບນັດ.")}</EmptyRow>}
           {list.data?.map((b) => (
-            <BonusRow key={b.id} b={b} onEdit={() => setEditing(b)} />
+            <BonusRow key={b.id} b={b} onEdit={() => setEditing(b)} onPick={() => setPicking(b)} />
           ))}
         </Table>
       </DataState>
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={`Edit bonus — ${editing?.name ?? ""}`} wide>
         {editing && <BonusForm key={editing.id} editing={editing} onDone={() => setEditing(null)} />}
+      </Modal>
+      <Modal open={picking !== null} onClose={() => setPicking(null)} title={tr(`Choose people — ${picking?.name ?? ""}`, `ເລືອກຄົນ — ${picking?.name ?? ""}`)} wide>
+        {picking && <PeoplePicker key={picking.id} b={picking} onDone={() => setPicking(null)} />}
       </Modal>
     </div>
   );
@@ -61,7 +69,7 @@ function describeBonus(b: BonusType): string {
   }
 }
 
-function BonusRow({ b, onEdit }: { b: BonusType; onEdit: () => void }) {
+function BonusRow({ b, onEdit, onPick }: { b: BonusType; onEdit: () => void; onPick: () => void }) {
   const dialogs = useDialogs();
   const del = useDeleteBonusType();
   const count = b.employee_ids.length;
@@ -101,6 +109,9 @@ function BonusRow({ b, onEdit }: { b: BonusType; onEdit: () => void }) {
       <td className="mono">{count}</td>
       <td>
         <span style={{ whiteSpace: "nowrap" }}>
+          <button type="button" className="mini-btn" onClick={onPick}>
+            {tr("👥 Choose people", "👥 ເລືອກຄົນ")}
+          </button>
           <button type="button" className="mini-btn" onClick={onEdit}>
             {tr("✏️ Edit", "✏️ ແກ້ໄຂ")}
           </button>
@@ -251,5 +262,114 @@ function BonusForm({ editing, onDone }: { editing?: BonusType; onDone?: () => vo
         {editing ? tr("💾 Save bonus type", "💾 ບັນທຶກປະເພດໂບນັດ") : tr("+ Create bonus type", "+ ສ້າງປະເພດໂບນັດ")}
       </button>
     </div>
+  );
+}
+
+/** v249 "Choose people": tick who gets this bonus in one go — sent to GM / COO like the per-profile tick. */
+function PeoplePicker({ b, onDone }: { b: BonusType; onDone: () => void }) {
+  const dialogs = useDialogs();
+  const staff = useStaff();
+  const depts = useDepartments();
+  const save = useBonusPeople();
+  const [picked, setPicked] = useState<Set<string>>(() => new Set(b.employee_ids));
+  const [q, setQ] = useState("");
+  const [dept, setDept] = useState("");
+  const [type, setType] = useState("");
+  const all = (staff.data ?? []).filter((e) => e.status !== "resigned");
+  const shown = all.filter(
+    (e) =>
+      (!q || `${e.full_name} ${e.employee_no} ${e.name_lao ?? ""}`.toLowerCase().includes(q.toLowerCase())) &&
+      (!dept || e.department_id === dept) &&
+      (!type || e.employment_type === type),
+  );
+  const toggle = (id: string, on: boolean) =>
+    setPicked((s) => {
+      const n = new Set(s);
+      if (on) n.add(id);
+      else n.delete(id);
+      return n;
+    });
+  const setShown = (on: boolean) =>
+    setPicked((s) => {
+      const n = new Set(s);
+      shown.forEach((e) => (on ? n.add(e.user_id) : n.delete(e.user_id)));
+      return n;
+    });
+
+  async function send() {
+    // only people this HR can see are sent; others keep their tick (the server limits it to the HR's resort)
+    const ids = all.filter((e) => picked.has(e.user_id)).map((e) => e.user_id);
+    try {
+      const res = await save.mutateAsync({ id: b.id, user_ids: ids });
+      dialogs.success(...requestOutcome(res, tr(`Who gets "${b.name}" (${ids.length} people)`, `ຜູ້ໄດ້ຮັບ "${b.name}" (${ids.length} ຄົນ)`)));
+      onDone();
+    } catch (err) {
+      dialogs.error(tr("Could not send", "ສົ່ງບໍ່ສຳເລັດ"), err);
+    }
+  }
+
+  return (
+    <DataState loading={staff.isLoading} error={staff.error}>
+      <Lede>
+        {tr("Tick everyone who should get this bonus. The change goes to GM / COO for approval (Approval Rule → Bonus assignment) before Payroll uses it.", "ໝາຍຄົນທີ່ຈະໄດ້ຮັບໂບນັດນີ້. ການປ່ຽນແປງຈະສົ່ງໃຫ້ GM / COO ອະນຸມັດ (ກົດການອະນຸມັດ → ການເລືອກຄົນໄດ້ໂບນັດ) ກ່ອນເຂົ້າເງິນເດືອນ.")}
+      </Lede>
+      <div className="land-row">
+        <Field label={tr("Search", "ຄົ້ນຫາ")}>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Name or ID", "ຊື່ ຫຼື ລະຫັດ")} />
+        </Field>
+        <Field label={tr("Department", "ພະແນກ")}>
+          <select value={dept} onChange={(e) => setDept(e.target.value)}>
+            <option value="">{tr("All", "ທັງໝົດ")}</option>
+            {(depts.data ?? []).map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={tr("Employment type", "ປະເພດການຈ້າງ")}>
+          <select value={type} onChange={(e) => setType(e.target.value)}>
+            <option value="">{tr("All", "ທັງໝົດ")}</option>
+            {employmentTypes().map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+      <div className="land-row">
+        <button type="button" className="mini-btn" onClick={() => setShown(true)}>
+          {tr("Tick all shown", "ໝາຍທັງໝົດທີ່ສະແດງ")}
+        </button>
+        <button type="button" className="mini-btn" onClick={() => setShown(false)}>
+          {tr("Untick all shown", "ຍົກເລີກທັງໝົດທີ່ສະແດງ")}
+        </button>
+        <span className="hint">{tr(`${picked.size} ticked`, `ໝາຍແລ້ວ ${picked.size} ຄົນ`)}</span>
+      </div>
+      <div className="table-scroll" style={{ maxHeight: 360 }}>
+        <Table head={["", tr("Employee", "ພະນັກງານ"), tr("Department", "ພະແນກ"), tr("Employment type", "ປະເພດການຈ້າງ")]}>
+          {shown.length === 0 && <EmptyRow cols={4}>{tr("Nobody matches.", "ບໍ່ພົບໃຜ.")}</EmptyRow>}
+          {shown.map((e) => (
+            <tr key={e.user_id}>
+              <td>
+                <input type="checkbox" checked={picked.has(e.user_id)} onChange={(ev) => toggle(e.user_id, ev.target.checked)} aria-label={e.full_name} />
+              </td>
+              <td>
+                {e.full_name}
+                <div className="hint">{e.employee_no}</div>
+              </td>
+              <td>{e.department || "—"}</td>
+              <td>{employmentLabel(e.employment_type)}</td>
+            </tr>
+          ))}
+        </Table>
+      </div>
+      <div className="land-row" style={{ marginTop: 10 }}>
+        <button type="button" className="mini-btn primary" onClick={send} disabled={save.isPending}>
+          {tr("Send for approval", "ສົ່ງຂໍອະນຸມັດ")}
+        </button>
+      </div>
+    </DataState>
   );
 }

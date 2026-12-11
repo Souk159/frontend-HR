@@ -13,6 +13,7 @@ import {
   useStaff,
   useUpdateLeaveType,
 } from "@/features/hr/api";
+import { RemindBtn } from "@/features/hr/components/RemindBtn";
 import type { LeaveType } from "@/features/hr/types";
 import { leaveTypeLabel, requestOutcome } from "@/features/hr/utils";
 
@@ -145,6 +146,11 @@ export default function LeavePage() {
               <td>{r.reason || "—"}</td>
               <td>
                 <StatusTag status={r.status} />
+                {r.status === "pending" && r.approval_id && (
+                  <div>
+                    <RemindBtn approvalId={r.approval_id} />
+                  </div>
+                )}
               </td>
             </tr>
           ))}

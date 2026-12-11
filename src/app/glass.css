@@ -130,3 +130,11 @@ table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
 .attn-icon.warn { color: #ffd2a6; }
 .attn-icon.low { color: #ffb9a1; }
 .quick-icon { display: inline-flex; color: var(--gold-light); }
+
+/* workspace switcher + finance on glass */
+.ws-menu { background: rgba(8, 24, 17, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-color: var(--line); }
+.pl-total.dark { background: rgba(8, 24, 17, 0.55); color: var(--ink); border: 1px solid var(--line); }
+.fin-quick a { background: rgba(255, 255, 255, 0.04); }
+
+/* small primary buttons: gold, like the big ones (--jade is light on glass) */
+.mini-btn.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }

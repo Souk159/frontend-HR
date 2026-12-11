@@ -2,11 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { REFRESH_COOKIE, apiBaseUrl } from "@/lib/server/session";
 
 /**
- * Staff photos: /api/files/<dir>/<file> → Go API /uploads/<dir>/<file>.
+ * Staff photos and bill photos / PDFs: /api/files/<dir>/<file> → Go API /uploads/<dir>/<file>.
  * Only signed-in users get them (faces are personal data), and only from the
  * photo folders — nothing else under /uploads is reachable through here.
  */
-const ALLOWED_DIRS = new Set(["staff_photos", "attendance_photos", "attendance"]);
+const ALLOWED_DIRS = new Set(["staff_photos", "attendance_photos", "attendance", "bills", "menu"]);
 const SAFE_NAME = /^[A-Za-z0-9._-]+$/;
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return new NextResponse(null, { status: 502 });
   }
   const type = upstream.headers.get("content-type") ?? "";
-  if (!upstream.ok || !type.startsWith("image/")) {
+  if (!upstream.ok || !(type.startsWith("image/") || (parts[0] === "bills" && type === "application/pdf"))) {
     return new NextResponse(null, { status: 404 });
   }
   return new NextResponse(upstream.body, {

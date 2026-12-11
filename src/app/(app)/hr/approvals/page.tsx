@@ -8,6 +8,7 @@ import { ApprovalDetailModal } from "@/features/hr/components/ApprovalDetailModa
 import type { Approval } from "@/features/hr/types";
 import { approvalChange, approvalLabel, decisionMessage, fmtStamp, approvalText } from "@/features/hr/utils";
 import { NeedsCell } from "@/features/hr/components/NeedsCell";
+import { RemindBtn } from "@/features/hr/components/RemindBtn";
 
 /** Prototype screen-hrapprovals — GM / COO sign-off queue. */
 export default function HRApprovalsPage() {
@@ -82,6 +83,7 @@ export default function HRApprovalsPage() {
                       {tr("Cancel request", "ຍົກເລີກຄຳຂໍ")}
                     </button>
                   )}
+                  {a.status === "pending" && !a.can_decide && <RemindBtn approvalId={a.id} />}
                 </span>
               </td>
             </tr>

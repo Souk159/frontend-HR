@@ -242,6 +242,7 @@ export type LeaveRequest = {
   reason: string;
   status: string;
   created_at: string;
+  approval_id: string | null;
 };
 export type LeaveBalance = {
   user_id: string;
@@ -304,7 +305,7 @@ export type Approval = {
 };
 
 export type ApprovalMode = "any" | "all" | "none";
-export type ApprovalRule = { type: string; label: string; roles: string[]; mode: ApprovalMode };
+export type ApprovalRule = { type: string; label: string; roles: string[]; mode: ApprovalMode; group?: "hr" | "purchasing" | "other"; hod_ok?: boolean };
 
 /** Response of a change request: applied = the rule needs no approval, already done. */
 export type Accepted = { approval_id: string; applied: boolean };
@@ -631,6 +632,18 @@ export type Overview = {
   turnover_rate: number;
   total_openings: number;
   openings: { department: string; quota: number; filled: number; openings: number }[];
+  /** v249 "Who we have": active staff broken down */
+  who?: {
+    permanent: number;
+    probation: number;
+    contract: number;
+    part_time: number;
+    intern: number;
+    on_leave_today: number;
+    paid_usd: number;
+    paid_thb: number;
+    service_charge: number;
+  };
 };
 
 export type Coordinator = { user_id: string; full_name: string; username: string; tabs: string[] };

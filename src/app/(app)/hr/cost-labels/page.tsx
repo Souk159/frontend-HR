@@ -53,9 +53,11 @@ function LabelsTable({ depts, groups }: { depts: Department[]; groups: string[] 
 
   // preview: which cost messages payroll will send
   const combined = new Map<string, string[]>();
+  const staffIn = new Map<string, number>(); // v249: how many people each message covers
   for (const d of depts) {
     const key = `${draft[d.id].label.trim() || d.name} → Salaries — ${groupName(draft[d.id].group)}`;
     combined.set(key, [...(combined.get(key) ?? []), d.name]);
+    staffIn.set(key, (staffIn.get(key) ?? 0) + (d.filled ?? 0));
   }
 
   return (
@@ -91,11 +93,13 @@ function LabelsTable({ depts, groups }: { depts: Department[]; groups: string[] 
         {tr("💾 Save labels", "💾 ບັນທຶກປ້າຍ")}
       </button>
       <div className="card" style={{ marginTop: 14 }}>
-        <h3 style={{ fontSize: 13 }}>{tr(`Payroll will be sent as ${combined.size} cost message${combined.size === 1 ? "" : "s"}`, `ເງິນເດືອນຈະສົ່ງເປັນ ${combined.size} ລາຍການຕົ້ນທຶນ`)}</h3>
+        <h3 style={{ fontSize: 13 }}>{tr(`What the Accountant will receive — ${combined.size} cost message${combined.size === 1 ? "" : "s"}`, `ສິ່ງທີ່ບັນຊີຈະໄດ້ຮັບ — ${combined.size} ລາຍການຕົ້ນທຶນ`)}</h3>
         {[...combined.entries()].map(([k, names]) => (
           <div className="stat-row" key={k}>
             <span>{k}</span>
-            <b style={{ fontSize: 11 }}>{names.join(" + ")}</b>
+            <b style={{ fontSize: 11 }}>
+              {names.join(" + ")} · {tr(`${staffIn.get(k) ?? 0} staff`, `${staffIn.get(k) ?? 0} ຄົນ`)}
+            </b>
           </div>
         ))}
       </div>

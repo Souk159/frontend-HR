@@ -347,6 +347,22 @@ export const useDailyHireDayAction = () =>
   );
 
 export const useCancelApproval = () => useHRMutation((id: string) => api.post(`/hr/approvals/${id}/cancel`), [["hr"]]);
+/** v249 "Remind": nudge the signers of a waiting request (once an hour). */
+export const useRemindApproval = () =>
+  useHRMutation((id: string) => api.post<{ reminded: string[] }>(`/hr/approvals/${id}/remind`), [["hr"]]);
+/** v249 "Extend": probation / contract end + N months, through profile-change approval. */
+export const useExtendStaff = () =>
+  useHRMutation(
+    ({ id, what, months = 3 }: { id: string; what: "probation" | "contract"; months?: number }) =>
+      api.post<Accepted>(`/hr/staff/${id}/extend`, { what, months }),
+    [HR_ALL],
+  );
+/** v249 "Choose people" for a bonus type — goes to GM / COO. */
+export const useBonusPeople = () =>
+  useHRMutation(
+    ({ id, user_ids }: { id: string; user_ids: string[] }) => api.put<Accepted>(`/hr/bonus-types/${id}/people`, { user_ids }),
+    [HR_ALL],
+  );
 export const useDecideApproval = () =>
   useHRMutation(
     ({ id, decision }: { id: string; decision: "approved" | "denied" }) =>

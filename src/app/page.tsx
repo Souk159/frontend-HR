@@ -1,6 +1,22 @@
-import { redirect } from "next/navigation";
+"use client";
 
-// HR is the first module of the web app; other modules will get their own entry here.
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useWorkspaces } from "@/components/shell/WorkspaceShell";
+import { DataState } from "@/components/ui";
+
+// Home: open the first workspace this user may use (HR, Finance, …)
 export default function Home() {
-  redirect("/hr");
+  const router = useRouter();
+  const ws = useWorkspaces();
+  useEffect(() => {
+    if (ws.data) router.replace(ws.data.workspaces[0]?.href ?? "/hr");
+  }, [ws.data, router]);
+  return (
+    <div className="subview" style={{ padding: 40 }}>
+      <DataState loading={!ws.error} error={ws.error}>
+        {null}
+      </DataState>
+    </div>
+  );
 }

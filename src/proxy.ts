@@ -7,6 +7,8 @@ import { NextResponse, type NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const hasSession = request.cookies.has("yorsys_rt");
   const { pathname } = request.nextUrl;
+  // the Super Admin console signs in on its own (platform account), not with a business session
+  if (pathname === "/platform" || pathname.startsWith("/platform/")) return NextResponse.next();
 
   if (!hasSession && pathname !== "/login") {
     const url = new URL("/login", request.url);
@@ -14,7 +16,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
   if (hasSession && pathname === "/login") {
-    return NextResponse.redirect(new URL("/hr", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
   return NextResponse.next();
 }

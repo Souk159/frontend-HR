@@ -4,7 +4,7 @@ import { useState } from "react";
 import { DataState, Lede, SectionHead, Table, Tag, useDialogs } from "@/components/ui";
 import { useLang, tr } from "@/lib/i18n";
 import { daysUntil, fmtDate, num } from "@/lib/format";
-import { useBenefits, useDepartments, useMyResort, useRequestBenefitOverride, useCancelApproval, useRequestBenefitRules, useStaff } from "@/features/hr/api";
+import { useBenefits, useDepartments, useMyResort, useRequestBenefitOverride, useCancelApproval, useRequestBenefitRules, useStaff, useExtendStaff } from "@/features/hr/api";
 import type { BenefitKey, Benefits, Staff } from "@/features/hr/types";
 import { employmentLabel, groupByDept, requestOutcome, statusWarning } from "@/features/hr/utils";
 
@@ -108,8 +108,14 @@ export default function EmployeeStatusPage() {
                           <div className="hint">{e.hire_date ? fmtDate(e.hire_date) : tr("no hire date", "ບໍ່ມີວັນເຂົ້າວຽກ")}</div>
                         </td>
                         <td>{employmentLabel(e.employment_type)}</td>
-                        <td>{fmtDate(e.probation_end_date)}</td>
-                        <td>{e.contract_end ? fmtDate(e.contract_end) : tr("Permanent", "ຖາວອນ")}</td>
+                        <td>
+                          {fmtDate(e.probation_end_date)}
+                          {e.probation_end_date && <ExtendBtn e={e} what="probation" />}
+                        </td>
+                        <td>
+                          {e.contract_end ? fmtDate(e.contract_end) : tr("Permanent", "ຖາວອນ")}
+                          {e.contract_end && e.employment_type !== "permanent" && <ExtendBtn e={e} what="contract" />}
+                        </td>
                         {BENEFITS.map((k) => (
                           <td key={k}>{b ? <BenefitCell e={e} b={b} k={k} /> : "—"}</td>
                         ))}
@@ -128,6 +134,29 @@ export default function EmployeeStatusPage() {
           <p className="empty">{tr("No contracts or probations expiring within the next 30 days.", "ບໍ່ມີສັນຍາ ຫຼື ທົດລອງງານ ທີ່ໝົດພາຍໃນ 30 ວັນ.")}</p>
         )}
       </DataState>
+    </div>
+  );
+}
+
+/** v249 "Extend": probation / contract end + 3 months — sent for approval like any profile change. */
+function ExtendBtn({ e, what }: { e: Staff; what: "probation" | "contract" }) {
+  const dialogs = useDialogs();
+  const extend = useExtendStaff();
+  const label = what === "probation" ? tr("probation", "ທົດລອງງານ") : tr("contract", "ສັນຍາ");
+  async function run() {
+    if (!window.confirm(tr(`Extend ${e.full_name}'s ${label} by 3 months?`, `ຕໍ່${label} ຂອງ ${e.full_name} ອີກ 3 ເດືອນ?`))) return;
+    try {
+      const res = await extend.mutateAsync({ id: e.user_id, what });
+      dialogs.success(...requestOutcome(res, tr(`Extending ${e.full_name}'s ${label} by 3 months`, `ການຕໍ່${label} ຂອງ ${e.full_name} ອີກ 3 ເດືອນ`)));
+    } catch (err) {
+      dialogs.error(tr("Could not send", "ສົ່ງບໍ່ສຳເລັດ"), err);
+    }
+  }
+  return (
+    <div>
+      <button type="button" className="mini-btn" disabled={extend.isPending} onClick={run}>
+        {tr("+3 months", "+3 ເດືອນ")}
+      </button>
     </div>
   );
 }

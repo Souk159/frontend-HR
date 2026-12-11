@@ -8,7 +8,7 @@ import { errorToLao } from "@/lib/errorsLo";
 function LoginForm() {
   const { t } = useLang();
   const router = useRouter();
-  const next = useSearchParams().get("next") || "/hr";
+  const next = useSearchParams().get("next") || "/";
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [business, setBusiness] = useState("");
@@ -28,7 +28,7 @@ function LoginForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ? tr(data.error, errorToLao(data.error)) : tr("Sign-in failed", "ເຂົ້າລະບົບບໍ່ສຳເລັດ"));
       // only allow same-site relative redirects
-      router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/hr");
+      router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
