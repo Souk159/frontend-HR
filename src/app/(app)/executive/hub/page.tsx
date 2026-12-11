@@ -38,7 +38,7 @@ export default function ExecHub() {
           <ul className="attn-list">
             {others.map((x) => (
               <li key={x.id}>
-                <span className="attn-icon info" aria-hidden><NavIcon name={x.href} /></span>
+                <span className="attn-icon" aria-hidden><NavIcon name={x.href} /></span>
                 <div className="attn-text"><b>Yorsys {workspaceName(x.id)}</b></div>
                 <Link href={x.href} className="attn-btn">{tr("Open", "ເປີດ")} →</Link>
               </li>

@@ -7,7 +7,7 @@
 :root {
   color-scheme: dark; /* date pickers, scrollbars and dropdowns follow */
   --jade: #f4f1e8;          /* was the brand dark green: now the text / heading colour */
-  --jade-light: #2e5a46;
+  --jade-light: #2b3d5c;
   --gold: #e9c977;
   --gold-light: #f3d98f;
   --gold-dark: #f3d98f;
@@ -20,13 +20,13 @@
   --line: rgba(255, 255, 255, 0.16);
   --shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
   --gblur: 18px;
-  --glass-strong: rgba(16, 38, 29, 0.82);
+  --glass-strong: rgba(16, 24, 44, 0.9);
   --on-gold: #10231e;
 }
 
 /* the sky over misty mountain ridges: day (soft sunlight) or night (thin crescent, faint stars) —
    html[data-theme], set in layout.tsx. Kept quiet: light and haze, no cartoon shapes. */
-html { background-color: #0c1e16; }
+html { background-color: #070d1f; }
 body { color: var(--ink); background-attachment: fixed; }
 /* day */
 html:not([data-theme="night"]) body {
@@ -60,11 +60,11 @@ html[data-theme="night"] { --glass-tint: rgba(255, 255, 255, 0.07); }
 }
 .card, .kpi-card { background: var(--glass-tint); border-color: var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
 .hr-main .card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 34px rgba(0, 0, 0, 0.2); }
-.side-nav { background: rgba(8, 24, 17, 0.55); color: var(--ink); border-right: 1px solid var(--line); }
-.page-head { background: rgba(12, 30, 22, 0.55); border-bottom-color: var(--line); }
-.app-topbar { background: rgba(8, 24, 17, 0.6); color: var(--ink); }
+.side-nav { background: rgba(8, 14, 30, 0.55); color: var(--ink); border-right: 1px solid var(--line); }
+.page-head { background: rgba(10, 18, 36, 0.55); border-bottom-color: var(--line); }
+.app-topbar { background: rgba(8, 14, 30, 0.6); color: var(--ink); }
 .subtab-bar { background: rgba(255, 255, 255, 0.05); }
-.modal-overlay { background: rgba(6, 18, 13, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.modal-overlay { background: rgba(4, 8, 20, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .modal-box { background: var(--glass-strong); border: 1px solid var(--line); }
 .land-row { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); }
 
@@ -77,9 +77,9 @@ html[data-theme="night"] { --glass-tint: rgba(255, 255, 255, 0.07); }
 .modal-wide-btn.danger { background: var(--clay); color: var(--on-gold); }
 button.ok, .pay-steps li.done span { background: var(--moss); color: var(--on-gold); border-color: var(--moss); }
 button.no { background: rgba(255, 159, 128, 0.1); }
-.kpi-card.dark, .pay-hero { background: rgba(8, 24, 17, 0.55); border-color: var(--line); color: var(--ink); }
+.kpi-card.dark, .pay-hero { background: rgba(8, 14, 30, 0.55); border-color: var(--line); color: var(--ink); }
 .kpi-card.dark .kpi-val { color: var(--ink); }
-.avatar, .side-mark, .login-mark { background: linear-gradient(135deg, var(--gold), #2e8c70); color: var(--on-gold); }
+.avatar, .side-mark, .login-mark { background: linear-gradient(135deg, #f3d98f, #c69b3d); color: #10192e; }
 .lang-toggle button, .back-link, .side-search input { color: var(--ink); }
 .side-search { background: rgba(255, 255, 255, 0.06); }
 .side-toggle { color: var(--ink); }
@@ -90,7 +90,7 @@ button.no { background: rgba(255, 159, 128, 0.1); }
 }
 .field input:focus, .field select:focus { background: rgba(0, 0, 0, 0.3); }
 input::placeholder, textarea::placeholder { color: rgba(244, 241, 232, 0.5); }
-select option { background: #16301f; color: #f4f1e8; }
+select option { background: #16223a; color: #f4f1e8; }
 
 /* tables */
 table.inv-table th { border-bottom-color: rgba(233, 201, 119, 0.55); }
@@ -119,7 +119,7 @@ table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
 
 @media (max-width: 900px) {
   :root { --gblur: 10px; }
-  .side-nav { background: rgba(8, 24, 17, 0.92); }
+  .side-nav { background: rgba(8, 14, 30, 0.94); }
   html:not(#_) body { background-attachment: scroll; }
 }
 
@@ -132,9 +132,20 @@ table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
 .quick-icon { display: inline-flex; color: var(--gold-light); }
 
 /* workspace switcher + finance on glass */
-.ws-menu { background: rgba(8, 24, 17, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-color: var(--line); }
-.pl-total.dark { background: rgba(8, 24, 17, 0.55); color: var(--ink); border: 1px solid var(--line); }
+.ws-menu { background: rgba(10, 16, 32, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-color: var(--line); }
+.pl-total.dark { background: rgba(8, 14, 30, 0.55); color: var(--ink); border: 1px solid var(--line); }
 .fin-quick a { background: rgba(255, 255, 255, 0.04); }
+
+/* one accent, not a rainbow: KPI numbers in the text colour with a gold stripe;
+   only "clay" (a warning: loss, overdue, low stock…) keeps its colour */
+.hr-main .kpi-row > .kpi-card:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4)) { border-left-color: var(--gold); }
+.kpi-card:is(.kpi-moss, .kpi-gold) .kpi-val { color: var(--ink); }
+.hr-main .kpi-card.kpi-clay { border-left-color: var(--clay); }
+
+/* reservation calendar: soft blue bookings (not olive/beige) */
+.fo-cal th.we, .fo-cal tr.sel td { background: rgba(255, 255, 255, 0.06); }
+.fo-cal .bk.confirmed { background: rgba(140, 180, 255, 0.24); color: var(--ink); }
+.fo-cal td.free:hover { background: rgba(255, 255, 255, 0.08); }
 
 /* small primary buttons: gold, like the big ones (--jade is light on glass) */
 .mini-btn.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
@@ -142,7 +153,7 @@ table.inv-table tr.clickable:hover td { background: rgba(233, 201, 119, 0.08); }
 /* ══ Day = light sky glass ═══════════════════════════════════════════════
  * Daylight mode (same look as the Lao Skyway HR app): a pale blue sky with soft
  * clouds, white frosted-glass panels, a light glass side menu, dark navy text.
- * Night keeps the forest glass above. */
+ * Night = the dark navy sky glass above (same navy + gold, no green). */
 html[data-theme="day"] {
   color-scheme: light;
   --jade: #14233d; --jade-light: #2b3d5c;
@@ -161,7 +172,7 @@ html[data-theme="day"] body {
     radial-gradient(ellipse 50vw 22vw at 10% 74%, rgba(255, 255, 255, 0.85), transparent 70%),
     radial-gradient(ellipse 46vw 20vw at 50% 92%, rgba(255, 255, 255, 0.9), transparent 70%),
     radial-gradient(ellipse 52vw 24vw at 96% 80%, rgba(255, 255, 255, 0.85), transparent 70%),
-    radial-gradient(circle at 86% 14%, rgba(255, 226, 175, 0.55), rgba(255, 226, 175, 0) 30vw),
+    radial-gradient(circle at 86% 14%, rgba(255, 226, 175, 0.3), rgba(255, 226, 175, 0) 26vw),
     linear-gradient(180deg, #c6dcf1 0%, #dce9f6 40%, #edf3f9 75%, #f6f8fb 100%);
   background-attachment: fixed; color: var(--ink);
 }
@@ -224,6 +235,10 @@ html[data-theme="day"] .attn-icon.low { color: #a10d25; background: #fbe4e7; }
 html[data-theme="day"] .quick-icon { color: #8a6a1f; }
 html[data-theme="day"] table.inv-table th { border-bottom-color: rgba(20, 35, 61, 0.18); color: var(--ink-soft); }
 html[data-theme="day"] table.inv-table tr.clickable:hover td { background: rgba(255, 255, 255, 0.6); }
+html[data-theme="day"] :is(.avatar, .side-mark, .login-mark) { background: linear-gradient(135deg, #14233d, #2b4a7a); color: #f3d98f; }
+html[data-theme="day"] :is(.fo-cal th.we, .fo-cal tr.sel td) { background: rgba(20, 35, 61, 0.05); }
+html[data-theme="day"] .fo-cal .bk.confirmed { background: #dfeafb; color: #14233d; }
+html[data-theme="day"] .fo-cal td.free:hover { background: rgba(20, 35, 61, 0.05); }
 html[data-theme="day"] ::-webkit-scrollbar-thumb { background: rgba(20, 35, 61, 0.22); }
 
 @media (max-width: 900px) {
