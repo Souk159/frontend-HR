@@ -1,5 +1,6 @@
 "use client";
 
+import { PushToggle } from "@/components/PushToggle";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
@@ -181,6 +182,7 @@ export function WorkspaceShell({
               <b>{user}</b>
               <span>{ROLE_LABELS[role] ?? role}</span>
             </div>
+            <PushToggle />
             <button type="button" className="side-icon-btn" onClick={() => setPwOpen(true)} title={tr("Change password", "ປ່ຽນລະຫັດຜ່ານ")} aria-label={tr("Change password", "ປ່ຽນລະຫັດຜ່ານ")}>
               <NavIcon name="lock" size={18} />
             </button>

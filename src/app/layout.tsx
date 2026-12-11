@@ -13,6 +13,8 @@ const notoLao = Noto_Sans_Lao({ variable: "--font-lao", subsets: ["lao", "latin"
 export const metadata: Metadata = {
   title: "Yorsys",
   description: "Yorsys — group operations: POS, PMS, Accounting, HR",
+  appleWebApp: { capable: true, title: "Yorsys", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 const THEME_BOOT = `try{var m=localStorage.getItem("yorsys.theme");if(m!=="day"&&m!=="night"){var h=new Date().getHours();m=h>=6&&h<18?"day":"night"}document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme="day"}`;

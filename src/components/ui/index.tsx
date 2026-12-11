@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { errorMessage } from "@/lib/api";
 import { tr, useLang } from "@/lib/i18n";
 
@@ -83,10 +83,33 @@ export function DataState({
   return <>{children}</>;
 }
 
+/** Each cell gets its column name (data-label), so on a phone a row can show as a card: "Label …… value". */
+function labelCells(table: HTMLTableElement) {
+  const names = Array.from(table.tHead?.rows[0]?.cells ?? []).map((th) => th.textContent?.trim() ?? "");
+  for (const tb of Array.from(table.tBodies))
+    for (const row of Array.from(tb.rows)) {
+      let col = 0;
+      for (const cell of Array.from(row.cells)) {
+        const label = cell.colSpan > 1 ? "" : (names[col] ?? "");
+        if (cell.getAttribute("data-label") !== label) cell.setAttribute("data-label", label);
+        col += cell.colSpan;
+      }
+    }
+}
+
 export function Table({ head, children }: { head: ReactNode[]; children: ReactNode }) {
+  const ref = useRef<HTMLTableElement>(null);
+  useEffect(() => {
+    const t = ref.current;
+    if (!t) return;
+    labelCells(t);
+    const mo = new MutationObserver(() => labelCells(t));
+    mo.observe(t, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
+  }, []);
   return (
     <div className="table-wrap">
-      <table className="inv-table">
+      <table ref={ref} className="inv-table cards">
         <thead>
           <tr>
             {head.map((h, i) => (

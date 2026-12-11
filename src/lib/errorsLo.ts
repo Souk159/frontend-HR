@@ -317,6 +317,7 @@ const EXACT: Record<string, string> = {
   "too many login attempts — wait 1 minute and try again": "ເຂົ້າລະບົບຜິດຫຼາຍເທື່ອ — ລໍຖ້າ 1 ນາທີ ແລ້ວລອງໃໝ່",
   "that day already has a clock-in and clock-out — use \"Set total hours directly\" for a bigger correction": "ມື້ນັ້ນມີເວລາເຂົ້າ ແລະ ອອກແລ້ວ — ໃຊ້ \"ໃສ່ຊົ່ວໂມງລວມໂດຍກົງ\" ສຳລັບການແກ້ທີ່ໃຫຍ່ກວ່າ",
   "unknown branch or \"reports to\" position": "ບໍ່ພົບສາຂາ ຫຼື ຕຳແໜ່ງທີ່ລາຍງານຫາ",
+  "this device has not turned notifications on": "ເຄື່ອງນີ້ຍັງບໍ່ໄດ້ເປີດແຈ້ງເຕືອນ",
   // front office (hotel)
   "company not found": "ບໍ່ພົບບໍລິສັດ",
   "enter the guest's name": "ໃສ່ຊື່ແຂກ",

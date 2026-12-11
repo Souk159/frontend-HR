@@ -141,6 +141,8 @@ const PATHS: Record<string, string> = {
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5",
   menu: "M4 7h16M4 12h16M4 17h16",
   bell: "M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0",
+  bellOn: "M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0M19.5 3.5l1.5-1.5M4.5 3.5L3 2",
+  bellOff: "M6 8a6 6 0 0 1 9.5-4.9M18 8c0 7 3 8 3 8H8M6 8c0 3-.6 5-1.3 6.3M10 20a2 2 0 0 0 4 0M3 3l18 18",
   lock: "M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3",
   logout: "M10 4H5v16h5M14 8l4 4-4 4M9 12h9",
   collapse: "M15 6l-6 6 6 6",
