@@ -58,7 +58,7 @@ export function PushToggle() {
       const { key } = await api.get<{ key: string }>("/push/key");
       const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) }));
       await api.post("/push/subscribe", sub.toJSON());
-      await api.post("/push/test");
+      await api.post("/push/test", { endpoint: sub.endpoint });
       setSt("on");
     } catch (e) {
       dlg.error(tr("Could not turn notifications on", "ເປີດແຈ້ງເຕືອນບໍ່ໄດ້"), e);
