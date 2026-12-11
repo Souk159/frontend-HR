@@ -7,9 +7,9 @@ import { fmtDate, fmtTime, lak, today } from "@/lib/format";
 import { newBarcode, useAddCategory, useCategories, useMgrHistory, useMgrOutlets, useProducts, useSaveProduct, type Product, type ProductInput } from "@/features/outlets/api";
 import { ean13Svg, printLabels } from "@/features/outlets/barcode";
 import { Tabs } from "@/features/finance/components";
+import { useStationOptions } from "@/features/outlets/fnb";
 
 type Tab = "list" | "add" | "labels" | "hist";
-const stationLabel = (s: string) => ({ Hot: tr("Hot kitchen", "ຄົວຮ້ອນ"), Cold: tr("Cold kitchen", "ຄົວເຢັນ"), Bar: tr("Bar", "ບາ"), None: tr("No kitchen (retail)", "ບໍ່ຜ່ານຄົວ (ຂາຍຍ່ອຍ)") })[s] ?? s;
 
 /** v249 Product creation: add what the tills sell (souvenirs, clothing…), give it a barcode, print labels, edit the catalog. */
 export default function ProductsPage() {
@@ -27,6 +27,7 @@ export default function ProductsPage() {
 }
 
 function List() {
+  const st = useStationOptions();
   const [q, setQ] = useState("");
   const list = useProducts(q.trim());
   const [editing, setEditing] = useState<Product | null>(null);
@@ -39,7 +40,7 @@ function List() {
           {(list.data ?? []).map((p) => (
             <tr key={p.id} style={!p.available ? { opacity: 0.55 } : undefined}>
               <td><b>{p.name}</b>{p.name_lo && <div className="hint">{p.name_lo}</div>}</td>
-              <td>{p.category}<div className="hint">{stationLabel(p.station)}</div></td>
+              <td>{p.category}<div className="hint">{st.label(p.station)}</div></td>
               <td className="mono">{p.barcode || "—"}</td>
               <td className="mono">{lak(p.cost)}</td>
               <td className="mono">{lak(p.price)}{p.includes_service_charge && <div className="hint">{tr("incl. service charge", "ລວມຄ່າບໍລິການ")}</div>}</td>
@@ -60,6 +61,7 @@ function List() {
 
 function ProductForm({ p, onSaved }: { p?: Product; onSaved: () => void }) {
   const dlg = useDialogs();
+  const st = useStationOptions();
   const save = useSaveProduct();
   const cats = useCategories();
   const outlets = useMgrOutlets();
@@ -116,7 +118,7 @@ function ProductForm({ p, onSaved }: { p?: Product; onSaved: () => void }) {
         </Field>
         <button type="button" className="mini-btn" style={{ marginBottom: 12 }} onClick={newCategory}>+ {tr("Category", "ໝວດ")}</button>
         <Field label={tr("Goes to", "ສົ່ງໄປ")}>
-          <select value={v.station} onChange={(e) => setV({ ...v, station: e.target.value })}>{["None", "Hot", "Cold", "Bar"].map((s) => <option key={s} value={s}>{stationLabel(s)}</option>)}</select>
+          <select value={v.station} onChange={(e) => setV({ ...v, station: e.target.value })}>{["None", ...st.forOutlet(v.outlet_id)].map((s) => <option key={s} value={s}>{st.label(s)}</option>)}</select>
         </Field>
         <Field label={tr("Sold at", "ຂາຍຢູ່")}>
           <select value={v.outlet_id ?? ""} onChange={(e) => setV({ ...v, outlet_id: e.target.value || null })}>

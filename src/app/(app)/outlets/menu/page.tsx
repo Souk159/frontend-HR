@@ -10,7 +10,7 @@ import {
   uploadMenuPhoto, useAddCategory, useAddons, useCategories, useDeleteAddon, useDeleteCategory, useDeleteMenu, useEditMenu, useMenu, useOtherRequests,
   useRequestAddon, useRequestMenuItem, type MenuItem,
 } from "@/features/outlets/api";
-import { MenuThumb, OutletFilter, RequestsTable, STATIONS, stationLabel } from "@/features/outlets/fnb";
+import { MenuThumb, OutletFilter, RequestsTable, useStationOptions } from "@/features/outlets/fnb";
 
 type Tab = "add" | "cat" | "name" | "photo" | "addon" | "list" | "status";
 const TABS: Tab[] = ["add", "cat", "name", "photo", "addon", "list", "status"];
@@ -91,6 +91,7 @@ function AddItem() {
   const cats = useCategories();
   const req = useRequestMenuItem();
   const [v, setV] = useState({ name: "", category_id: 0, price: "", station: "Hot", outlet_id: "", image_url: "" });
+  const st = useStationOptions();
   const [uploading, setUploading] = useState(false);
   const cat = v.category_id || cats.data?.[0]?.id || 0;
   async function pick(f: File | undefined) {
@@ -129,7 +130,7 @@ function AddItem() {
           </Field>
           <Field label={tr("Station (printer)", "ສະຖານີ (ເຄື່ອງພິມ)")}>
             <select value={v.station} onChange={(e) => setV({ ...v, station: e.target.value })}>
-              {STATIONS.map((s) => <option key={s} value={s}>{stationLabel(s)}</option>)}
+              {st.forOutlet(v.outlet_id).map((s) => <option key={s} value={s}>{st.label(s)}</option>)}
             </select>
           </Field>
         </div>
@@ -387,6 +388,7 @@ function Addons() {
 
 function MenuList() {
   const dlg = useDialogs();
+  const st = useStationOptions();
   const { menu, items, bar } = useFiltered();
   const edit = useEditMenu();
   const del = useDeleteMenu();
@@ -433,7 +435,7 @@ function MenuList() {
                 </td>
                 <td>
                   <select className="table-input" value={m.station} onChange={(e) => patch(m, { station: e.target.value }, tr("Printer saved", "ບັນທຶກເຄື່ອງພິມແລ້ວ"))}>
-                    {STATIONS.map((s) => <option key={s} value={s}>{stationLabel(s)}</option>)}
+                    {st.forOutlet(m.outlet_id).map((s) => <option key={s} value={s}>{st.label(s)}</option>)}
                   </select>
                 </td>
                 <td>

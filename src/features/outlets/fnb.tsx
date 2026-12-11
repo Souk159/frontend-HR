@@ -5,9 +5,22 @@ import { EmptyRow, StatusTag, Table, Tag, useDialogs } from "@/components/ui";
 import { photoSrc } from "@/components/ui/Avatar";
 import { tr } from "@/lib/i18n";
 import { useMgrOutlets, useSignRequest, type OtherRequest } from "@/features/outlets/api";
+import { useStations } from "@/features/admin/api";
 
-export const stationLabel = (s: string) => ({ Hot: tr("Hot kitchen", "ຄົວຮ້ອນ"), Cold: tr("Cold kitchen", "ຄົວເຢັນ"), Bar: tr("Bar", "ບາ") })[s] ?? s;
+export const stationLabel = (s: string) => ({ Hot: tr("Hot kitchen", "ຄົວຮ້ອນ"), Cold: tr("Cold kitchen", "ຄົວເຢັນ"), Bar: tr("Bar", "ບາ"), None: tr("No kitchen (retail)", "ບໍ່ຜ່ານຄົວ (ຂາຍຍ່ອຍ)") })[s] ?? s;
 export const STATIONS = ["Hot", "Cold", "Bar"] as const;
+
+/** the kitchen stations a menu item can print at: built-in + the ones added in Admin → Setup (for one outlet, or all) */
+export function useStationOptions() {
+  const q = useStations();
+  const list = q.data ?? STATIONS.map((code) => ({ code, name: code, name_lo: code, outlet_id: null as string | null }));
+  const label = (code: string) => {
+    const st = list.find((x) => x.code === code);
+    return st && !["Hot", "Cold", "Bar"].includes(code) ? tr(st.name, st.name_lo || st.name) : stationLabel(code);
+  };
+  const forOutlet = (outlet?: string | null) => list.filter((x) => !x.outlet_id || !outlet || x.outlet_id === outlet).map((x) => x.code);
+  return { label, forOutlet };
+}
 
 const ROLE_KEY: Record<string, [string, string]> = {
   hod: ["HOD", "ຫົວໜ້າພະແນກ"], gm: ["GM", "GM"], coo: ["COO", "COO"], ceo: ["CEO", "CEO"], owner: ["Owner", "ເຈົ້າຂອງ"], admin: ["Admin", "ແອັດມິນ"],

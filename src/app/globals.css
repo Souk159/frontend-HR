@@ -564,6 +564,8 @@ button.staff-chip:hover { background: rgba(242, 236, 221, 0.18); }
 .eng-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 @media (max-width: 900px) { .eng-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .check-row { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
+.check-list { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.notice-bad { padding: 9px 12px; border-radius: 10px; background: #fbebe5; color: var(--clay); font-size: 13px; font-weight: 600; }
 
 /* ── Executive (GM / COO / CEO) ── */
 .exec-wait { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }

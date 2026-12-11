@@ -87,7 +87,7 @@ export const newBarcode = () => api.get<{ barcode: string }>("/mgr/barcode");
 
 export type MenuItem = {
   id: string; name: string; name_lo: string; category_id: number; category: string; price: number; cost: number; recipe_cost: number; has_recipe: boolean;
-  station: "Hot" | "Cold" | "Bar"; outlet_id: string | null; outlet: string; image_url: string; available: boolean; stopped: boolean; on_open_table: boolean; pending_recipe: boolean;
+  station: string; outlet_id: string | null; outlet: string; image_url: string; available: boolean; stopped: boolean; on_open_table: boolean; pending_recipe: boolean;
 };
 export type OtherRequest = {
   id: string; dept: string; type: string; label: string; target: string; change: string; data: Record<string, unknown>; status: "pending" | "approved" | "denied";
