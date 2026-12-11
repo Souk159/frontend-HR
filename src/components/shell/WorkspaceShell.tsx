@@ -38,6 +38,21 @@ const WS_LABEL: Record<Workspace["id"], [string, string, string]> = {
 export const workspaceName = (id: Workspace["id"]) => tr(WS_LABEL[id][0], WS_LABEL[id][1]);
 
 /** True when the path is this screen or a page under it — "/hr/leave" must not match "/hr/leave-quota". */
+/** Phone tab bar: these pages first (when the person has them), then the menu order — 4 tabs + "Menu". */
+const TAB_PREF: Partial<Record<Workspace["id"], string[]>> = {
+  hr: ["/hr/dashboard", "/hr/attendance", "/hr/leave", "/hr/approvals"],
+  frontoffice: ["/front-office/dashboard", "/front-office/calendar", "/front-office/checkinout", "/front-office/folio", "/front-office/housekeeping", "/front-office/status"],
+};
+function pickTabs(ws: Workspace["id"], items: ShellItem[]) {
+  const out: ShellItem[] = [];
+  for (const h of TAB_PREF[ws] ?? []) {
+    const it = items.find((i) => i.href === h);
+    if (it && out.length < 4) out.push(it);
+  }
+  for (const it of items) if (out.length < 4 && !out.includes(it)) out.push(it);
+  return out;
+}
+
 export const onPage = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
 
 /**
@@ -182,6 +197,10 @@ export function WorkspaceShell({
               <b>{user}</b>
               <span>{ROLE_LABELS[role] ?? role}</span>
             </div>
+            <span className="side-prefs">
+              <ThemeToggle />
+              <LangToggle onLight />
+            </span>
             <PushToggle />
             <button type="button" className="side-icon-btn" onClick={() => setPwOpen(true)} title={tr("Change password", "ປ່ຽນລະຫັດຜ່ານ")} aria-label={tr("Change password", "ປ່ຽນລະຫັດຜ່ານ")}>
               <NavIcon name="lock" size={18} />
@@ -230,6 +249,23 @@ export function WorkspaceShell({
 
         <main className="hr-main">{children}</main>
       </div>
+      <nav className="tab-bar" aria-label={tr("Quick menu", "ເມນູດ່ວນ")}>
+        {pickTabs(workspace, items).map((n) => (
+          <Link key={n.href} href={n.href} className={onPage(pathname, n.href) ? "active" : ""} aria-current={onPage(pathname, n.href) ? "page" : undefined}>
+            <span className="tab-icon">
+              <NavIcon name={n.icon ?? n.href} size={21} />
+              {!!n.badge && <i className="tab-badge">{n.badge}</i>}
+            </span>
+            <span className="tab-label">{n.label}</span>
+          </Link>
+        ))}
+        <button type="button" onClick={() => setMenuOpen(true)} className={menuOpen ? "active" : ""}>
+          <span className="tab-icon">
+            <NavIcon name="menu" size={21} />
+          </span>
+          <span className="tab-label">{tr("Menu", "ເມນູ")}</span>
+        </button>
+      </nav>
     </div>
   );
 }

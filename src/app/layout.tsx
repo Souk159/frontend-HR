@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Inter, Noto_Sans_Lao } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Yorsys", statusBarStyle: "black-translucent" },
   icons: { apple: "/icons/apple-touch-icon.png" },
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0c1e16" };
 
 const THEME_BOOT = `try{var m=localStorage.getItem("yorsys.theme");if(m!=="day"&&m!=="night"){var h=new Date().getHours();m=h>=6&&h<18?"day":"night"}document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme="day"}`;
 
