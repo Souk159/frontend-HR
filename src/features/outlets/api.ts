@@ -17,7 +17,8 @@ export type Correction = {
   bill_total: number; before: BillSnapshot; after: BillSnapshot;
 };
 export type BillLine = { id: string; name: string; price: number; qty: number };
-export type StaffMember = { id: string; name: string; username: string; role: string; active: boolean; department: string; property: string; hr_status: string; tabs: string[]; has_pin: boolean };
+export type StaffMember = { id: string; name: string; username: string; role: string; active: boolean; department: string; property: string; hr_status: string; tabs: string[]; has_pin: boolean;
+  property_id: string | null; outlets: string[] /* where the PIN works; [] = every outlet of the resort */ };
 export type Perf = { from: string; to: string; sales: { name: string; bills: number; revenue: number }[]; tasks: { name: string; assigned: number; done: number }[] };
 export type SubmitRow = {
   outlet_id: string; outlet: string; department: string; cash: number; transfer: number; credit: number; total: number;
@@ -56,7 +57,7 @@ export const useCfoCash = () => useQuery({ queryKey: ["fin", "cfo-cash"], queryF
 export const useProducts = (search: string) => useQuery({ queryKey: ["mgr", "products", search], queryFn: () => api.get<Product[]>(`/mgr/products${q({ q: search || undefined })}`) });
 export const useCategories = () => useQuery({ queryKey: ["mgr", "categories"], queryFn: () => api.get<{ id: number; name: string; name_lo: string }[]>("/mgr/categories") });
 export const useMgrOutlets = () =>
-  useQuery({ queryKey: ["mgr", "outlets"], queryFn: () => api.get<{ id: string; name: string; property: string; department: string }[]>("/mgr/outlets") });
+  useQuery({ queryKey: ["mgr", "outlets"], queryFn: () => api.get<{ id: string; name: string; property_id: string; property: string; department: string; is_store: boolean }[]>("/mgr/outlets") });
 export const useMgrHistory = () =>
   useQuery({ queryKey: ["mgr", "history"], queryFn: () => api.get<{ id: number; action: string; before: string; after: string; by: string; at: string }[]>("/mgr/history") });
 
@@ -74,7 +75,7 @@ function useMgrMutation<TVars, TRes = unknown>(fn: (v: TVars) => Promise<TRes>) 
 
 export const useDecideCorrection = () =>
   useMgrMutation(({ id, ...b }: { id: string; decision: "approved" | "denied"; proposed?: { lines: { id: string; qty: number }[] } }) => api.post(`/mgr/corrections/${id}/decide`, b));
-export const useSaveStaff = () => useMgrMutation(({ id, ...b }: { id: string; active?: boolean; tabs?: string[] }) => api.put(`/mgr/staff/${id}`, b));
+export const useSaveStaff = () => useMgrMutation(({ id, ...b }: { id: string; active?: boolean; tabs?: string[]; outlets?: string[] }) => api.put(`/mgr/staff/${id}`, b));
 export const useSubmit = () => useMgrMutation((b: { kind: "revenue" | "cost"; from: string; to: string; outlet_ids: string[] }) => api.post<{ sent: number }>("/mgr/submit", b));
 export const useCashMove = () => useMgrMutation((b: { ids: string[]; action: "fnb_accept" | "fnb_send" | "cm_accept" }) => api.post<{ moved: number; total: number }>("/mgr/cash/move", b));
 export const useCashHandoff = () => useMgrMutation(() => api.post<{ amount: number }>("/mgr/cash/handoff"));

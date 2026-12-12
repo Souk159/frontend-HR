@@ -7,6 +7,7 @@ import { tr } from "@/lib/i18n";
 import { lak } from "@/lib/format";
 import { useFnbDash, useMgrDashboard } from "@/features/outlets/api";
 import { KpiCard } from "@/features/finance/components";
+import { ReadinessCard } from "@/features/admin/Readiness";
 
 type Item = { key: string; icon: string; tone: "warn" | "low" | "info"; title: string; sub: string; href: string; action: string };
 
@@ -39,6 +40,7 @@ export default function OutletsDashboard() {
               <Link href="/outlets/approvals" className="kpi-link"><KpiCard tone="clay" label={tr("Approvals waiting", "ລໍຖ້າອະນຸມັດ")} value={d.data.approvals} sub={tr("Bill corrections", "ການແກ້ບິນ")} /></Link>
               <Link href="/outlets/cash" className="kpi-link"><KpiCard tone="gold" label={tr("Cash on hand", "ເງິນສົດຢູ່ໃນມື")} value={lak(onHand)} sub={tr("Waiting to go on to the CFO", "ລໍຖ້າສົ່ງໃຫ້ CFO")} /></Link>
             </div>
+            <ReadinessCard onlyIssues />
             {f && (
               <div className="kpi-row">
                 <KpiCard label={tr("Covers served", "ແຂກທີ່ບໍລິການ")} value={f.covers} sub={tr("Guests today", "ແຂກມື້ນີ້")} />

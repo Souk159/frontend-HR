@@ -9,6 +9,7 @@ import {
   useAddDepartment, useAddOutlet, useAddPrinter, useAddStation, useRemovePrinter, useRemoveStation, useSetCategoryOutlets, useSetHOD, useSetStockAccess, useSetup,
   useUpdatePrinter, type Setup, type SetupPrinter,
 } from "@/features/admin/api";
+import { ReadinessCard } from "@/features/admin/Readiness";
 
 /** v249 Outlets & departments: the single lists every part of Yorsys reads from — add once, it shows everywhere. */
 export default function AdminSetup() {
@@ -19,6 +20,7 @@ export default function AdminSetup() {
       <DataState loading={s.isLoading} error={s.error}>
         {s.data && (
           <div className="admin-grid">
+            <ReadinessCard />
             <Outlets s={s.data} />
             <Departments s={s.data} />
             <Printers s={s.data} />
@@ -64,6 +66,23 @@ function Outlets({ s }: { s: Setup }) {
   const [name, setName] = useState("");
   const [prop, setProp] = useState(s.properties[0]?.id ?? "");
   const [dept, setDept] = useState("F&B");
+  const [from, setFrom] = useState("");
+  const [copy, setCopy] = useState({ menu: true, tables: true, settings: true });
+  const dlg = useDialogs();
+  const save = async () => {
+    let r: Awaited<ReturnType<typeof add.mutateAsync>> | undefined;
+    const ok = await run(async () => {
+      r = await add.mutateAsync({ name, property_id: prop, department: dept, ...(from ? { copy_from: from, copy } : {}) });
+    });
+    if (!ok) return;
+    const c = (r as { copied?: { items: number; stations: number; tables: number } } | undefined)?.copied;
+    dlg.success(tr("Outlet added", "ເພີ່ມຈຸດຂາຍແລ້ວ"), from && c
+      ? tr(`${name}: copied ${c.items} menu item(s), ${c.stations} station(s), ${c.tables} table(s). Printers are not copied — add them below.`,
+          `${name}: ສຳເນົາເມນູ ${c.items} ລາຍການ, ສະຖານີ ${c.stations}, ໂຕະ ${c.tables}. ເຄື່ອງພິມບໍ່ໄດ້ສຳເນົາ — ເພີ່ມຢູ່ລຸ່ມນີ້.`)
+      : name);
+    setName("");
+    setFrom("");
+  };
   return (
     <Card title={tr("Outlets", "ຈຸດຂາຍ")} sub={tr("Used in Product creation, Receive goods, Stock level, the tills…", "ໃຊ້ໃນການສ້າງສິນຄ້າ, ຮັບສິນຄ້າ, ລະດັບສະຕັອກ, ເຄື່ອງຂາຍ…")}>
       <Table head={[tr("Outlet", "ຈຸດຂາຍ"), tr("Property", "ຣີສອດ"), tr("Area", "ພາກສ່ວນ")]}>
@@ -78,9 +97,24 @@ function Outlets({ s }: { s: Setup }) {
         <Field label={tr("Area", "ພາກສ່ວນ")}>
           <select value={dept} onChange={(e) => setDept(e.target.value)}>{["F&B", "Retail", "Activities", "Front Office", "Store"].map((d) => <option key={d}>{d}</option>)}</select>
         </Field>
-        <button type="button" className="mini-btn primary" disabled={!name.trim() || !prop || add.isPending}
-          onClick={async () => (await run(() => add.mutateAsync({ name, property_id: prop, department: dept }), name)) && setName("")}>+ {tr("Add outlet", "ເພີ່ມຈຸດຂາຍ")}</button>
+        <Field label={tr("Set up like", "ຕັ້ງຄືກັບຈຸດຂາຍ")}>
+          <select value={from} onChange={(e) => setFrom(e.target.value)}>
+            <option value="">{tr("— start empty —", "— ເລີ່ມຈາກຫວ່າງ —")}</option>
+            {s.outlets.map((o) => <option key={o.id} value={o.id}>{o.name} · {o.property}</option>)}
+          </select>
+        </Field>
+        <button type="button" className="mini-btn primary" disabled={!name.trim() || !prop || add.isPending} onClick={save}>+ {tr("Add outlet", "ເພີ່ມຈຸດຂາຍ")}</button>
       </div>
+      {from && (
+        <div className="check-list" style={{ marginTop: 4 }}>
+          {([["menu", tr("Its own menu items, add-ons, recipes and kitchen stations", "ເມນູຂອງມັນ, ຕົວເລືອກເສີມ, ສູດ ແລະ ສະຖານີຄົວ")], ["tables", tr("Tables", "ໂຕະ")], ["settings", tr("Category ticks, VAT and service charge", "ໝວດສິນຄ້າທີ່ tick, VAT ແລະ ຄ່າບໍລິການ")]] as const).map(([k, l]) => (
+            <label key={k} className="check-label" style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13 }}>
+              <input type="checkbox" checked={copy[k]} onChange={(e) => setCopy({ ...copy, [k]: e.target.checked })} style={{ width: "auto" }} /> {l}
+            </label>
+          ))}
+          <p className="hint" style={{ width: "100%" }}>{tr("Printers and tills are not copied (another place, other IP addresses). Items shared by every outlet are already there.", "ເຄື່ອງພິມ ແລະ ເຄື່ອງຂາຍ ບໍ່ສຳເນົາ (ຄົນລະບ່ອນ, IP ຕ່າງກັນ). ເມນູທີ່ໃຊ້ຮ່ວມທຸກຈຸດຂາຍ ມີຢູ່ແລ້ວ.")}</p>
+        </div>
+      )}
     </Card>
   );
 }

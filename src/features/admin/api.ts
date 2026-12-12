@@ -28,7 +28,11 @@ function useAdminMutation<TVars>(fn: (v: TVars) => Promise<unknown>) {
   const qc = useQueryClient();
   return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: ["admin"] }) });
 }
-export const useAddOutlet = () => useAdminMutation((b: { name: string; property_id: string; department: string }) => api.post("/admin-ws/outlets", b));
+export type CopyWhat = { menu: boolean; tables: boolean; settings: boolean };
+export type AddOutletResult = { ok: boolean; id: string; copied: { items: number; stations: number; tables: number } };
+/** copy_from: set the new outlet up like an existing one (its own menu + add-ons + recipes, stations, tables, category ticks, VAT / service) */
+export const useAddOutlet = () =>
+  useAdminMutation((b: { name: string; property_id: string; department: string; copy_from?: string; copy?: CopyWhat }) => api.post<AddOutletResult>("/admin-ws/outlets", b));
 export const useAddDepartment = () => useAdminMutation((b: { name: string }) => api.post("/admin-ws/departments", b));
 export const useSetHOD = () => useAdminMutation(({ id, role }: { id: string; role: string }) => api.put(`/admin-ws/departments/${id}/hod`, { role }));
 export const useAddPrinter = () => useAdminMutation((b: PrinterInput) => api.post("/admin-ws/printers", b));
@@ -41,3 +45,8 @@ export const useStations = (outlet?: string) =>
 export const useRemovePrinter = () => useAdminMutation((id: number) => api.del(`/admin-ws/printers/${id}`));
 export const useSetCategoryOutlets = () => useAdminMutation(({ id, outlets }: { id: number; outlets: string[] }) => api.put(`/admin-ws/categories/${id}/outlets`, { outlets }));
 export const useSetStockAccess = () => useAdminMutation(({ role, outlets }: { role: string; outlets: string[] }) => api.put(`/admin-ws/stock-access/${role}`, { outlets }));
+
+/** "Ready to sell?" checklist per outlet (server: till/readiness.go) */
+export type ReadyItem = { key: string; level: "ok" | "warn" | "bad"; title: string; title_lo: string; detail: string; detail_lo: string; link?: string };
+export type OutletReadiness = { outlet_id: string; outlet: string; property: string; department: string; ready: boolean; done: number; total: number; items: ReadyItem[] };
+export const useReadiness = () => useQuery({ queryKey: ["admin", "readiness"], queryFn: () => api.get<OutletReadiness[]>("/pos/readiness") });
